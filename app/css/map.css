@@ -1,0 +1,156 @@
+#mapS {
+  background: #dff1e4;
+}
+
+#mapS svg.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.back {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 14px;
+  z-index: 6;
+  background: var(--card);
+  border-radius: 99px;
+  padding: 8px 14px;
+  box-shadow: 0 2px 8px #0002;
+  font-size: 15px;
+}
+
+.heroMap {
+  position: absolute;
+  left: 12%;
+  top: 20%;
+  width: 112px;
+  z-index: 4;
+}
+
+.say {
+  position: absolute;
+  left: calc(12% + 104px);
+  top: calc(20% - 8px);
+  background: var(--card);
+  border: 2px solid var(--leaf);
+  border-radius: 14px 14px 14px 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  max-width: 170px;
+  z-index: 4;
+}
+
+#plans {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+#plans button {
+  flex: 1;
+  background: var(--card);
+  border: 2px solid var(--leaf);
+  border-radius: 14px;
+  padding: 10px 6px;
+  font-size: 14px;
+  line-height: 1.2;
+  box-shadow: 0 3px 10px #0002;
+}
+
+#plans b {
+  display: block;
+  font-size: 16px;
+}
+
+.dayc {
+  position: absolute;
+  width: 92px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  text-align: center;
+}
+
+.dayc .ph {
+  width: 92px;
+  height: 70px;
+  border-radius: 14px;
+  border: 3px solid #fff;
+  font-size: 30px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px #0003;
+  transition: transform 0.2s;
+}
+
+.dayc:hover .ph {
+  transform: scale(1.06);
+}
+
+.dayc span.l {
+  display: inline-block;
+  margin-top: 3px;
+  background: var(--ink);
+  color: var(--pale);
+  border-radius: 99px;
+  padding: 1px 10px;
+  font-size: 12px;
+}
+
+.dayc span.n {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-shadow: 0 0 4px #fff;
+}
+
+#wbox {
+  position: absolute;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 118px;
+  background: var(--card);
+  border: 2px solid var(--leaf);
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 12px;
+  text-align: left;
+  z-index: 5;
+  box-shadow: 0 3px 10px #0002;
+}
+
+#wbox b {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: dash 14s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.planTitle {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+}

@@ -1,0 +1,112 @@
+#intro {
+  background: #fbfff6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #0f3d2e;
+  z-index: 20;
+  transition: opacity 0.7s, background 0.7s;
+}
+
+#intro::before,
+#intro::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 7px;
+  border-radius: 6px;
+  background: #a6e84c;
+  opacity: 0;
+  transition: opacity 0.8s;
+  box-shadow: 18px -3px 0 #a6e84c;
+}
+
+#intro::before {
+  left: 20%;
+  top: 30%;
+  transform: rotate(-62deg);
+}
+
+#intro::after {
+  right: 26%;
+  bottom: 30%;
+  transform: rotate(-30deg);
+}
+
+#intro.s2::before,
+#intro.s2::after {
+  opacity: 1;
+}
+
+#intro .word {
+  font-size: 40px;
+  font-weight: 600;
+  display: inline-block;
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s, width 0.8s, margin 0.8s;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+#intro .leaf {
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 4px 6px #5aa83a55);
+  opacity: 0;
+  transform: scale(0.4) rotate(-40deg);
+  transition: all 0.9s;
+}
+
+#intro.s1 .word {
+  transform: none;
+  opacity: 1;
+}
+
+#intro.s1 .leaf {
+  opacity: 1;
+  transform: none;
+}
+
+#intro.s2 {
+  background: #dff3c9;
+}
+
+#intro.s2 .word {
+  max-width: 0;
+  opacity: 0;
+  margin-right: -10px;
+}
+
+#intro.s2 .leaf {
+  transform: scale(2.2);
+  animation: spinfade 2s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+}
+
+@keyframes spinfade {
+  0% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(2.2) rotate(360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.8) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+#intro.s3 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(2.5) rotate(8deg);
+  }
+}
