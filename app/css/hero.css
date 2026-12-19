@@ -1,0 +1,365 @@
+/* ---------- Hero, the bear explorer ---------- */
+.hero {
+  position: relative;
+  width: 96px;
+  aspect-ratio: 100 / 120;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  rotate: calc(var(--lean, 0) * 1deg);
+  transition: rotate 0.35s ease;
+}
+
+.hero.static {
+  cursor: default;
+  pointer-events: none;
+}
+
+.hero:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 6px;
+  border-radius: 28px;
+}
+
+.hero .h-float {
+  width: 100%;
+  height: 100%;
+  animation: hfloat 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 8px #3a1d1038);
+}
+
+.hero svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes hfloat {
+  to { translate: 0 -4px; }
+}
+
+.hero.walking .h-float,
+.hero.still .h-float {
+  animation: none;
+}
+
+.hero.big { width: 150px; }
+
+/* ---------- Body animations ---------- */
+.h-fig {
+  transform-box: view-box;
+  transform-origin: 50px 112px;
+}
+
+.hero[data-a="jump"] .h-fig { animation: fJump 0.8s var(--pop); }
+.hero[data-a="squish"] .h-fig { animation: fSquish 0.6s ease-out; }
+.hero[data-a="spin"] .h-fig { animation: fSpin 0.95s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.hero[data-a="shake"] .h-fig { animation: fShake 0.8s ease-in-out; }
+.hero[data-a="nod"] .h-head { animation: fNod 0.65s ease-in-out; }
+.hero[data-a="cheer"] .h-fig { animation: fCheer 1.3s var(--pop); }
+.hero[data-a="wobble"] .h-fig { animation: fWobble 0.5s ease-in-out infinite alternate; }
+.hero[data-a="shiver"] .h-fig { animation: fShiver 0.09s linear infinite alternate; }
+.hero[data-a="sway"] .h-fig { animation: fSway 1.4s ease-in-out infinite alternate; }
+.hero[data-a="walk"] .h-fig { animation: fWalk 0.4s ease-in-out infinite alternate; }
+.hero[data-a="hug"] .h-fig { animation: fHug 1.6s ease-in-out; }
+
+@keyframes fJump {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.12, 0.86); }
+  45% { transform: translateY(-20px) scale(0.94, 1.1); }
+  72% { transform: translateY(0) scale(1.1, 0.9); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes fSquish {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2, 0.8); }
+  55% { transform: scale(0.92, 1.12) translateY(-12px); }
+  80% { transform: scale(1.05, 0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fSpin {
+  0% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-26px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+@keyframes fShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-4px) rotate(-5deg); }
+  35% { transform: translateX(4px) rotate(5deg); }
+  55% { transform: translateX(-3px) rotate(-4deg); }
+  75% { transform: translateX(3px) rotate(4deg); }
+}
+
+@keyframes fNod {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(4px) rotate(2deg); }
+  60% { transform: translateY(-1px) rotate(-1deg); }
+}
+
+@keyframes fCheer {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.14, 0.84); }
+  35% { transform: translateY(-26px) scale(0.92, 1.14); }
+  55% { transform: translateY(0) scale(1.12, 0.88); }
+  70% { transform: translateY(-14px) scale(0.96, 1.08); }
+  88% { transform: translateY(0) scale(1.05, 0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fWobble {
+  from { transform: rotate(-8deg) translateX(-2px); }
+  to { transform: rotate(8deg) translateX(2px); }
+}
+
+@keyframes fShiver {
+  from { transform: translateX(-1.3px); }
+  to { transform: translateX(1.3px); }
+}
+
+@keyframes fSway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes fWalk {
+  from { transform: rotate(-5deg) translateY(0); }
+  to { transform: rotate(5deg) translateY(-5px); }
+}
+
+@keyframes fHug {
+  0%, 100% { transform: scale(1); }
+  25%, 75% { transform: scale(1.1, 0.96); }
+}
+
+/* ---------- Head and arms ---------- */
+.h-head {
+  transform-box: view-box;
+  transform-origin: 50px 68px;
+  transition: transform 0.4s var(--pop);
+}
+
+.hero[data-e="listen"] .h-head { transform: rotate(-7deg); }
+.hero[data-e="think"] .h-head { transform: rotate(6deg); }
+.hero[data-e="sad"] .h-head { transform: translateY(2px) rotate(-2deg); }
+.hero[data-e="sleep"] .h-head { transform: translateY(2px) rotate(9deg); }
+.hero[data-e="cheer"] .h-head { transform: rotate(-4deg); }
+.hero[data-e="giggle"] .h-head { transform: rotate(4deg); }
+
+.h-arm {
+  transform-box: view-box;
+  transition: transform 0.3s var(--pop);
+}
+
+.h-arm.l { transform-origin: 31px 72px; }
+.h-arm.r { transform-origin: 69px 72px; }
+
+.hero[data-arms="up"] .h-arm.l { transform: rotate(150deg); }
+.hero[data-arms="up"] .h-arm.r { transform: rotate(-150deg); }
+.hero[data-arms="hug"] .h-arm.l { transform: rotate(80deg); }
+.hero[data-arms="hug"] .h-arm.r { transform: rotate(-80deg); }
+.hero[data-arms="wave"] .h-arm.r { animation: wave 0.4s ease-in-out infinite alternate; }
+
+@keyframes wave {
+  from { transform: rotate(-110deg); }
+  to { transform: rotate(-155deg); }
+}
+
+/* Put the held prop down whenever the arms are busy */
+.hero[data-arms="up"] .acc-map,
+.hero[data-arms="hug"] .acc-map,
+.hero[data-arms="wave"] .acc-map,
+.hero[data-arms="up"] .acc-cam,
+.hero[data-arms="hug"] .acc-cam {
+  opacity: 0;
+}
+
+.acc-map, .acc-cam {
+  transition: opacity 0.2s;
+}
+
+/* ---------- Faces ---------- */
+.f { display: none; }
+
+.hero[data-e="happy"] .f-happy,
+.hero[data-e="love"] .f-love,
+.hero[data-e="wow"] .f-wow,
+.hero[data-e="sleep"] .f-sleep,
+.hero[data-e="wink"] .f-wink,
+.hero[data-e="think"] .f-think,
+.hero[data-e="sad"] .f-sad,
+.hero[data-e="cheer"] .f-cheer,
+.hero[data-e="dizzy"] .f-dizzy,
+.hero[data-e="cool"] .f-cool,
+.hero[data-e="giggle"] .f-giggle,
+.hero[data-e="listen"] .f-listen,
+.hero[data-e="cold"] .f-cold {
+  display: inline;
+}
+
+.look {
+  transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px));
+  transition: transform 0.14s ease-out;
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.2s infinite;
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.hero.talking .mouth {
+  animation: talk 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes talk {
+  to { transform: scaleY(0.45); }
+}
+
+.beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beat 0.7s ease-in-out infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.18); }
+}
+
+.spiral {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinEye 0.8s linear infinite;
+}
+
+@keyframes spinEye {
+  to { transform: rotate(360deg); }
+}
+
+.ear {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.hero[data-e="wow"] .ear.l,
+.hero[data-e="listen"] .ear.l { animation: earPerk 0.4s var(--pop) both; }
+.hero[data-e="wow"] .ear.r,
+.hero[data-e="listen"] .ear.r { animation: earPerk 0.4s var(--pop) 0.05s both; }
+.hero[data-e="sad"] .ear { transform: rotate(0) translateY(2px); }
+
+@keyframes earPerk {
+  from { transform: scale(1); }
+  50% { transform: scale(1.12) translateY(-2px); }
+  to { transform: scale(1.04); }
+}
+
+/* ---------- Props ---------- */
+.acc { display: none; }
+.hero[data-acc="map"] .acc-map { display: inline; }
+.hero[data-acc="camera"] .acc-cam { display: inline; }
+.hero[data-acc="umbrella"] .acc-umb { display: inline; }
+
+/* ---------- Floating effects ---------- */
+.fx { display: none; }
+
+.hero[data-e="sleep"] .fx-sleep,
+.hero[data-e="love"] .fx-love,
+.hero[data-e="dizzy"] .fx-dizzy,
+.hero[data-e="think"] .fx-think,
+.hero[data-e="cheer"] .fx-cheer,
+.hero[data-e="cold"] .fx-cold,
+.hero[data-e="sad"] .fx-sad {
+  display: inline;
+}
+
+.fx text {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+.fx-sleep text { fill: var(--plum); animation: zz 2.4s infinite; }
+.fx-sleep text:nth-child(2) { animation-delay: 0.8s; }
+.fx-love text { animation: floatUp 1.6s ease-out infinite; }
+.fx-love text:nth-child(2) { animation-delay: 0.7s; }
+.fx-think text { animation: pop 1.8s ease-in-out infinite; }
+.fx-cheer text { animation: floatUp 1.1s ease-out infinite; }
+.fx-cheer text:nth-child(2) { animation-delay: 0.4s; }
+.fx-cold text { animation: floatUp 1.5s ease-out infinite; }
+.fx-cold text:nth-child(2) { animation-delay: 0.6s; }
+.fx-sad text { animation: pop 2s ease-in-out infinite; }
+
+.fx-dizzy .orbit {
+  transform-box: view-box;
+  transform-origin: 50px 16px;
+  animation: orbit 1.3s linear infinite;
+}
+
+.fx-dizzy text { opacity: 1; }
+
+@keyframes zz {
+  0% { opacity: 0; translate: 0 4px; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 5px -10px; }
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; translate: 0 6px; scale: 0.6; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 3px -16px; scale: 1.2; }
+}
+
+@keyframes pop {
+  0%, 100% { opacity: 0; scale: 0.5; }
+  25%, 75% { opacity: 1; scale: 1; }
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Dragging ---------- */
+.hero.dragging .h-float {
+  animation: none;
+  scale: 1.1;
+  filter: drop-shadow(0 20px 12px #3a1d1048);
+}
+
+/* ---------- Speech bubbles ---------- */
+.bubble {
+  background: var(--paper);
+  color: var(--plum);
+  border-radius: 20px 20px 20px 6px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 10px 26px #4a1d3a2e;
+  opacity: 0;
+  translate: 0 8px;
+  scale: 0.94;
+  pointer-events: none;
+  transition: opacity 0.3s ease, translate 0.45s var(--pop), scale 0.45s var(--pop);
+}
+
+.bubble.on {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+}

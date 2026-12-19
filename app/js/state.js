@@ -1,22 +1,33 @@
 window.Tripmate = window.Tripmate || {};
 
 Tripmate.$ = (selector) => document.querySelector(selector);
-
-Tripmate.heroSvg = (cls = '') =>
-  `<svg class="${cls}" viewBox="0 0 60 64" width="60"><use href="#hero"/></svg>`;
+Tripmate.$$ = (selector) => [...document.querySelectorAll(selector)];
+Tripmate.wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 Tripmate.state = {
+  screen: 'home', // home | chat | route | view3d
   dest: 'Kerala',
-  date: null,
+  days: 3,
+  start: null, // Date, set by chat.js
   budget: null,
   who: null,
-  plans: null,
   curEmotion: 'happy',
+  baseEmo: 'happy',
+  curAcc: null,
+  baseAcc: 'map',
+  busy: false,
+  lookLock: false,
+  stopIdx: null,
 };
 
 Tripmate.timers = {
-  slide: null,
   bubble: null,
   emotion: null,
   idle: null,
+  idleAct: null,
+  act: null,
+  arms: null,
+  acc: null,
+  type: null,
+  press: null,
 };

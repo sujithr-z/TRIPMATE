@@ -28,31 +28,38 @@ window.Tripmate = window.Tripmate || {};
     }
   }
 
-  function startPlanning() {
-    document.body.classList.add('planning');
+  async function startPlanning(origin = {}) {
     buildPlans();
-    Tripmate.hero.setEmotion('think');
+    const steps = ['Reading your trip details', `Scouting ${state.dest}`, 'Checking weather and roads', 'Balancing your budget', 'Drawing three plans'];
+    $('#planChips').innerHTML = [state.dest, state.date, '₹' + state.budget, state.who]
+      .map((c, k) => `<span style="--k:${k}">${c}</span>`)
+      .join('');
+    $('#progBar').style.width = '0%';
+    $('#planStep').textContent = steps[0];
+    await Tripmate.nav.go('plan', { ...origin, hold: 450, onSwap: () => Tripmate.hero.react('planning') });
 
     let i = 0;
     const dotsTimer = setInterval(() => {
       $('#dots').textContent = '.'.repeat((i++ % 3) + 1);
     }, 400);
-
-    setTimeout(() => {
-      clearInterval(dotsTimer);
-      showPlans();
-    }, 3500);
+    for (let s = 0; s < steps.length; s++) {
+      $('#planStep').textContent = steps[s];
+      $('#progBar').style.width = ((s + 1) / steps.length) * 100 + '%';
+      await Tripmate.wait(750);
+    }
+    clearInterval(dotsTimer);
+    Tripmate.hero.act(null);
+    Tripmate.hero.react('ready');
+    await Tripmate.wait(900);
+    await Tripmate.nav.go('mapS', { hold: 500, onSwap: showPlans });
   }
 
   function showPlans() {
-    $('#mapS').classList.add('on');
-    setTimeout(() => $('#home').classList.remove('on'), 600);
-
     $('#back').style.display = 'none';
+    $('#replay').style.display = 'none';
     $('#planTitle').textContent = `${state.dest} · ${state.date}`;
 
     $('#mapBody').innerHTML = `
-      ${heroSvg('heroMap')}
       <div class="say">Here are plans I worked out for ${state.who === 'alone' ? 'you' : state.who}!</div>
       <div id="plans">
         ${state.plans
@@ -61,25 +68,23 @@ window.Tripmate = window.Tripmate || {};
       </div>
     `;
 
-    $('#mapBody .heroMap').setAttribute('style', '');
-    document.querySelector('#mapBody > svg').outerHTML =
-      '<svg class="heroMap" viewBox="0 0 60 64"><use href="#hero"/></svg>';
+    $('#mapBody').insertAdjacentHTML('afterbegin', heroSvg('heroMap'));
+    Tripmate.hero.mount($('#mapBody'));
 
     document.querySelectorAll('#plans button').forEach((btn) => {
       btn.onclick = () => showPlan(+btn.dataset.i);
     });
 
-    Tripmate.hero.setEmotion('love', 3500);
-    setTimeout(() => {
-      const heroEl = $('.heroMap');
-      if (heroEl) Tripmate.hero.burst(heroEl, '✨');
-    }, 400);
+    Tripmate.hero.react('ready', 'Pick a plan to see it on the map!');
   }
 
   function showPlan(index) {
     const plan = state.plans[index];
     const pos = data.dayPositions;
+    state.planIdx = index;
 
+    $('#replay').style.display = 'block';
+    $('#replay').onclick = () => showPlan(index);
     $('#back').style.display = 'block';
     $('#back').onclick = showPlans;
     $('#planTitle').textContent = `Plan ${index + 1}: ${data.planNames[index]}`;
@@ -99,7 +104,7 @@ window.Tripmate = window.Tripmate || {};
       <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
         <path class="path" vector-effect="non-scaling-stroke" d="M30 14 Q70 14 ${pos[0][0]} ${pos[0][1]} Q20 40 ${pos[1][0]} ${pos[1][1]} Q95 58 ${pos[2][0]} ${pos[2][1]}"/>
       </svg>
-      <svg class="heroMap" style="left:14%;top:9%" viewBox="0 0 60 64"><use href="#hero"/></svg>
+      ${heroSvg('heroMap tour')}
       ${dayCards}
       <button id="wbox">
         <b>Weather</b>
@@ -111,7 +116,8 @@ window.Tripmate = window.Tripmate || {};
       btn.onclick = () => showPhotos(plan[+btn.dataset.j]);
     });
     $('#wbox').onclick = showWeather;
-    Tripmate.hero.setEmotion('wink', 2200);
+    Tripmate.hero.mount($('#mapBody'));
+    Tripmate.hero.react('openPlan', `Plan ${index + 1}: ${data.planNames[index]}. Tap a day!`);
   }
 
   function showPhotos(stop) {
@@ -122,6 +128,7 @@ window.Tripmate = window.Tripmate || {};
       ['#ffe0b5', stop.c[1], '🌤️'],
     ];
     let idx = 0;
+    Tripmate.hero.react('photos', `${stop.p} looks amazing!`);
 
     Tripmate.modals.openPage(`
       <h2>${stop.p}</h2>
@@ -155,6 +162,7 @@ window.Tripmate = window.Tripmate || {};
   function showWeather() {
     const wx = data.weather;
     const maxTemp = Math.max(...wx.map((w) => w[1]));
+    Tripmate.hero.react('rain');
 
     const bars = wx
       .map((w, i) => {

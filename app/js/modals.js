@@ -6,11 +6,13 @@ window.Tripmate = window.Tripmate || {};
   function openModal(html) {
     $('#sheet').innerHTML = `<button class="x" aria-label="Close">✕</button>` + html;
     $('#modal').classList.add('on');
+    Tripmate.nav.depth(true);
     $('#sheet .x').onclick = closeModal;
   }
 
   function closeModal() {
     $('#modal').classList.remove('on');
+    Tripmate.nav.depth(false);
     clearInterval(timers.slide);
   }
 
@@ -18,10 +20,12 @@ window.Tripmate = window.Tripmate || {};
     $('#pgBody').innerHTML = html;
     $('#page').scrollTop = 0;
     $('#page').classList.add('on');
+    Tripmate.nav.depth(true);
   }
 
   function closePage() {
     $('#page').classList.remove('on');
+    Tripmate.nav.depth(false);
     clearInterval(timers.slide);
   }
 
@@ -89,6 +93,7 @@ window.Tripmate = window.Tripmate || {};
   }
 
   function openMenu() {
+    Tripmate.hero.react('menu', 'What shall we look at?');
     openModal(`
       <h2>Menu</h2>
       <button class="menuItem" data-m="f">👥 Add friends</button>

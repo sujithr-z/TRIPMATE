@@ -23,9 +23,9 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Purpose**: Initialize repository structure per `docs/architecture.md` without modifying `app/`.
 
-- [ ] T001 Create directory skeleton for `backend/app/`, `backend/tests/`, `frontend/app/`, `frontend/components/`, `frontend/services/`, `frontend/types/`, `infrastructure/cdk/`, and `infrastructure/stacks/`
-- [ ] T002 [P] Initialize Python backend dependencies (`fastapi`, `uvicorn`, `pydantic`, `boto3`, `httpx`, `mangum`, `pytest`) in `backend/requirements.txt`
-- [ ] T003 [P] Initialize Next.js + TypeScript + Tailwind + Vitest config in `frontend/package.json`, `frontend/tsconfig.json`, and `frontend/vitest.config.ts`
+- [x] T001 Create directory skeleton for `backend/app/`, `backend/tests/`, `frontend/app/`, `frontend/components/`, `frontend/services/`, `frontend/types/`, `infrastructure/cdk/`, and `infrastructure/stacks/`
+- [x] T002 [P] Initialize Python backend dependencies (`fastapi`, `uvicorn`, `pydantic`, `boto3`, `httpx`, `mangum`, `pytest`) in `backend/requirements.txt`
+- [x] T003 [P] Initialize Next.js + TypeScript + Tailwind + Vitest config in `frontend/package.json`, `frontend/tsconfig.json`, and `frontend/vitest.config.ts`
 
 ---
 
@@ -33,16 +33,16 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Purpose**: Core configuration, schemas, FastAPI routing shell, placeholder endpoints/tools, and frontend foundation required before user stories.
 
-- [ ] T004 [P] Configure `.gitignore`, `backend/.env.example` (`BEDROCK_MODEL_ID`, `AWS_REGION`), and `frontend/.env.example` (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_FALLBACK_PLANS`) at repo root, `backend/.env.example`, and `frontend/.env.example`
-- [ ] T005 Create Pydantic models (`TravelStyle`, `TripRequest`, `DayCard`, `ItineraryPlan`, `ChatResponse`) with constraints from `data-model.md` (`TripRequest.budget`, `TripRequest.duration_days`, `TripRequest.end_date`, `TripRequest.currency`, `DayCard.day_number`, `ItineraryPlan.days`) in `backend/app/schemas.py`
-- [ ] T006 [P] Implement Amazon Bedrock `converse` tool-calling wrapper reading `BEDROCK_MODEL_ID` and `AWS_REGION` in `backend/app/integrations/bedrock.py`
-- [ ] T007 [P] Create placeholder integration modules (`location.py`, `open_meteo.py`, `overpass.py`, `wikimedia.py`, `amadeus.py`) in `backend/app/integrations/`
-- [ ] T008 [P] Create placeholder agent tools (`search_destinations.py`, `get_weather.py`, `search_flights.py`, `search_hotels.py`, `calculate_route.py`, `get_3d_destination.py`, `initiate_booking.py`) in `backend/app/agents/tools/`
-- [ ] T009 Create FastAPI app entrypoint with CORS and Mangum Lambda handler plus placeholder routers returning `501 Not Implemented` (`trips.py`, `destinations.py`, `flights.py`, `hotels.py`, `bookings.py`) in `backend/app/main.py` and `backend/app/api/`
-- [ ] T010 [P] Create shared TypeScript interfaces matching `data-model.md` in `frontend/types/planner.ts`
-- [ ] T011 [P] Create fallback Kerala plans module (testing only, gated by `NEXT_PUBLIC_USE_FALLBACK_PLANS`) in `frontend/services/fallbackPlans.ts`
-- [ ] T012 [P] Create typed API client reading `NEXT_PUBLIC_API_URL` for `POST /api/chat` and `POST /api/itinerary/generate` in `frontend/services/api.ts`
-- [ ] T013 [P] Port prototype theme variables (light/dark) and mascot/globe animations into `frontend/app/globals.css` and `frontend/app/layout.tsx`
+- [x] T004 [P] Configure `.gitignore`, `backend/.env.example` (`BEDROCK_MODEL_ID`, `AWS_REGION`), and `frontend/.env.example` (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_FALLBACK_PLANS`) at repo root, `backend/.env.example`, and `frontend/.env.example`
+- [x] T005 Create Pydantic models (`TravelStyle`, `TripRequest`, `DayCard`, `ItineraryPlan`, `ChatResponse`) with constraints from `data-model.md` (`TripRequest.budget`, `TripRequest.duration_days`, `TripRequest.end_date`, `TripRequest.currency`, `DayCard.day_number`, `ItineraryPlan.days`) in `backend/app/schemas.py`
+- [x] T006 [P] Implement Amazon Bedrock `converse` tool-calling wrapper reading `BEDROCK_MODEL_ID` and `AWS_REGION` in `backend/app/integrations/bedrock.py`
+- [x] T007 [P] Create placeholder integration modules (`location.py`, `open_meteo.py`, `overpass.py`, `wikimedia.py`, `amadeus.py`) in `backend/app/integrations/`
+- [x] T008 [P] Create placeholder agent tools (`search_destinations.py`, `get_weather.py`, `search_flights.py`, `search_hotels.py`, `calculate_route.py`, `get_3d_destination.py`, `initiate_booking.py`) in `backend/app/agents/tools/`
+- [x] T009 Create FastAPI app entrypoint with CORS and Mangum Lambda handler plus placeholder routers returning `501 Not Implemented` (`trips.py`, `destinations.py`, `flights.py`, `hotels.py`, `bookings.py`) in `backend/app/main.py` and `backend/app/api/`
+- [x] T010 [P] Create shared TypeScript interfaces matching `data-model.md` in `frontend/types/planner.ts`
+- [x] T011 [P] Create fallback Kerala plans module (testing only, gated by `NEXT_PUBLIC_USE_FALLBACK_PLANS`) in `frontend/services/fallbackPlans.ts`
+- [x] T012 [P] Create typed API client reading `NEXT_PUBLIC_API_URL` for `POST /api/chat` and `POST /api/itinerary/generate` in `frontend/services/api.ts`
+- [x] T013 [P] Port prototype theme variables (light/dark) and mascot/globe animations into `frontend/app/globals.css` and `frontend/app/layout.tsx`
 
 **Checkpoint**: Foundation ready — user story implementation can begin.
 
@@ -56,28 +56,28 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 ### Tests for User Story 1 (Backend)
 
-- [ ] T014 [P] [US1] Write `pytest` tests for `POST /api/itinerary/generate` and complete `POST /api/chat` flow with mocked Bedrock returning 3 plans in `backend/tests/test_itinerary.py`
+- [x] T014 [P] [US1] Write `pytest` tests for `POST /api/itinerary/generate` and complete `POST /api/chat` flow with mocked Bedrock returning 3 plans in `backend/tests/test_itinerary.py`
 
 ### Backend Implementation & Deployment for User Story 1
 
-- [ ] T015 [US1] Implement `create_itinerary` tool with Pydantic validation enforcing `data-model.md` (`ItineraryPlan.days`, `DayCard.day_number`, `TripRequest.duration_days`) in `backend/app/agents/tools/create_itinerary.py`
-- [ ] T016 [US1] Implement custom Python orchestrator agent invoking `create_itinerary` when all 4 trip fields are present in `backend/app/agents/orchestrator.py`
-- [ ] T017 [US1] Implement `POST /api/itinerary/generate` endpoint in `backend/app/api/itinerary.py`
-- [ ] T018 [US1] Implement `POST /api/chat` endpoint wired to the orchestrator agent in `backend/app/api/chat.py`
-- [ ] T019 [US1] Document and test running the FastAPI backend locally with `uvicorn app.main:app --reload --port 8000` in `specs/001-ai-trip-planner/quickstart.md`
-- [ ] T020 [US1] Create basic AWS CDK stack (Lambda, API Gateway HTTP API, CORS, throttling, IAM policy scoped to configured `BEDROCK_MODEL_ID`) in `infrastructure/cdk/app.py` and `infrastructure/stacks/api_lambda_stack.py`
+- [x] T015 [US1] Implement `create_itinerary` tool with Pydantic validation enforcing `data-model.md` (`ItineraryPlan.days`, `DayCard.day_number`, `TripRequest.duration_days`) in `backend/app/agents/tools/create_itinerary.py`
+- [x] T016 [US1] Implement custom Python orchestrator agent invoking `create_itinerary` when all 4 trip fields are present in `backend/app/agents/orchestrator.py`
+- [x] T017 [US1] Implement `POST /api/itinerary/generate` endpoint in `backend/app/api/itinerary.py`
+- [x] T018 [US1] Implement `POST /api/chat` endpoint wired to the orchestrator agent in `backend/app/api/chat.py`
+- [x] T019 [US1] Document and test running the FastAPI backend locally with `uvicorn app.main:app --reload --port 8000` in `specs/001-ai-trip-planner/quickstart.md`
+- [x] T020 [US1] Create basic AWS CDK stack (Lambda, API Gateway HTTP API, CORS, throttling, IAM policy scoped to configured `BEDROCK_MODEL_ID`) in `infrastructure/cdk/app.py` and `infrastructure/stacks/api_lambda_stack.py`
 - [ ] T021 [US1] Deploy the CDK stack and run a smoke test against the live `POST /api/chat` endpoint
 
 **Checkpoint (Backend Gate)**: Backend verified with a real request (`uvicorn` locally and/or deployed API Gateway) before frontend work starts.
 
 ### Frontend Implementation & Tests for User Story 1
 
-- [ ] T022 [P] [US1] Port Hero mascot SVG expressions and animations into `frontend/components/HeroMascot.tsx`
-- [ ] T023 [P] [US1] Port procedural rotating 3D globe canvas into `frontend/components/GlobeCanvas.tsx`
-- [ ] T024 [P] [US1] Build basic `ChatPanel` (chat input, speech bubble, send button; disable submit while a request is in flight) in `frontend/components/ChatPanel.tsx`
-- [ ] T025 [US1] Build `ItineraryView` (plan selector + animated route path + day-by-day cards) in `frontend/components/ItineraryView.tsx`
-- [ ] T026 [US1] Build `planner` and `itinerary` pages connecting `ChatPanel`, `HeroMascot`, `GlobeCanvas`, and `ItineraryView` in `frontend/app/planner/page.tsx`, `frontend/app/itinerary/page.tsx`, and `frontend/app/page.tsx`
-- [ ] T027 [P] [US1] Write Vitest unit test covering planner state logic (initial state, updating `tripRequest`, switching plans) in `frontend/tests/plannerState.test.ts`
+- [x] T022 [P] [US1] Port Hero mascot SVG expressions and animations into `frontend/components/HeroMascot.tsx`
+- [x] T023 [P] [US1] Port procedural rotating 3D globe canvas into `frontend/components/GlobeCanvas.tsx`
+- [x] T024 [P] [US1] Build basic `ChatPanel` (chat input, speech bubble, send button; disable submit while a request is in flight) in `frontend/components/ChatPanel.tsx`
+- [x] T025 [US1] Build `ItineraryView` (plan selector + animated route path + day-by-day cards) in `frontend/components/ItineraryView.tsx`
+- [x] T026 [US1] Build `planner` and `itinerary` pages connecting `ChatPanel`, `HeroMascot`, `GlobeCanvas`, and `ItineraryView` in `frontend/app/planner/page.tsx`, `frontend/app/itinerary/page.tsx`, and `frontend/app/page.tsx`
+- [x] T027 [P] [US1] Write Vitest unit test covering planner state logic (initial state, updating `tripRequest`, switching plans) in `frontend/tests/plannerState.test.ts`
 
 **Checkpoint**: User Story 1 is independently functional and testable (MVP complete).
 
@@ -91,13 +91,13 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 ### Tests for User Story 2
 
-- [ ] T028 [P] [US2] Write `pytest` tests verifying `needs_info` responses, `missing_fields`, `follow_up_question` for partial requests, and validation for empty messages and zero or non-numeric budgets in `backend/tests/test_chat.py`
+- [x] T028 [P] [US2] Write `pytest` tests verifying `needs_info` responses, `missing_fields`, `follow_up_question` for partial requests, and validation for empty messages and zero or non-numeric budgets in `backend/tests/test_chat.py`
 
 ### Implementation for User Story 2
 
-- [ ] T029 [US2] Extend `orchestrator.py` to detect missing fields (`destination`, dates, `budget`, `travel_style`) and return structured `needs_info` responses in `backend/app/agents/orchestrator.py`
-- [ ] T030 [US2] Build multi-day date range picker (start date & end date) and budget/travel-style quick-input panels (with validation for empty messages and zero or non-numeric budgets) inside `frontend/components/ChatPanel.tsx`
-- [ ] T031 [US2] Wire conversational state updates (`TripRequest`) across follow-up turns in `frontend/app/planner/page.tsx`
+- [x] T029 [US2] Extend `orchestrator.py` to detect missing fields (`destination`, dates, `budget`, `travel_style`) and return structured `needs_info` responses in `backend/app/agents/orchestrator.py`
+- [x] T030 [US2] Build multi-day date range picker (start date & end date) and budget/travel-style quick-input panels (with validation for empty messages and zero or non-numeric budgets) inside `frontend/components/ChatPanel.tsx`
+- [x] T031 [US2] Wire conversational state updates (`TripRequest`) across follow-up turns in `frontend/app/planner/page.tsx`
 
 **Checkpoint**: User Stories 1 and 2 both work independently.
 
@@ -111,12 +111,12 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 ### Tests for User Story 3
 
-- [ ] T032 [P] [US3] Write `pytest` test verifying Bedrock failure or malformed JSON returns `502` with `code: "AI_UNAVAILABLE"` in `backend/tests/test_chat.py`
+- [x] T032 [P] [US3] Write `pytest` test verifying Bedrock failure or malformed JSON returns `502` with `code: "AI_UNAVAILABLE"` in `backend/tests/test_chat.py`
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Handle Bedrock exceptions and Pydantic validation failures with `502 AI_UNAVAILABLE` and friendly mascot message in `backend/app/api/chat.py` and `backend/app/api/itinerary.py`
-- [ ] T034 [US3] Add friendly mascot error state (`sad` expression) and Retry action preserving `trip_request` and last message in `frontend/components/ChatPanel.tsx` and `frontend/app/planner/page.tsx`
+- [x] T033 [US3] Handle Bedrock exceptions and Pydantic validation failures with `502 AI_UNAVAILABLE` and friendly mascot message in `backend/app/api/chat.py` and `backend/app/api/itinerary.py`
+- [x] T034 [US3] Add friendly mascot error state (`sad` expression) and Retry action preserving `trip_request` and last message in `frontend/components/ChatPanel.tsx` and `frontend/app/planner/page.tsx`
 
 **Checkpoint**: All 3 user stories are independently functional and testable.
 
@@ -126,8 +126,8 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Purpose**: Placeholder routes and final end-to-end validation.
 
-- [ ] T035 [P] Create placeholder Next.js route stubs (`dashboard`, `destinations`, `explorer-3d`) in `frontend/app/`
-- [ ] T036 Run `pytest` in `backend/`, `npx vitest run` in `frontend/`, and validate quickstart scenarios from `specs/001-ai-trip-planner/quickstart.md`
+- [x] T035 [P] Create placeholder Next.js route stubs (`dashboard`, `destinations`, `explorer-3d`) in `frontend/app/`
+- [x] T036 Run `pytest` in `backend/`, `npx vitest run` in `frontend/`, and validate quickstart scenarios from `specs/001-ai-trip-planner/quickstart.md`
 
 ---
 

@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --plum: #3b1d2e;
+  --plum-dark: #26101c;
+  --plum-soft: #542d43;
+  --cream: #f7efe5;
+  --cream-card: #fbf6ef;
+  --cream-muted: #e8dccd;
+  --ink: #2b1822;
+  --mut: #7a636f;
+  --day-1: #6b4fa8;
+  --day-2: #2c6eb5;
+  --day-3: #2d8a64;
+  --route-glow: #9f7aea;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--plum-dark);
+  color: var(--ink);
+  font-family: var(--font-fredoka), system-ui, sans-serif;
+  overflow: hidden;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.glow-route {
+  fill: none;
+  stroke: #b794f4;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 0 8px #9f7aea) drop-shadow(0 0 16px #6b4fa8);
+  animation: routeDash 5s linear infinite;
+}
+
+.glow-route-bg {
+  fill: none;
+  stroke: #ffffff88;
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: blur(2px);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.mascot-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-route,
+  .mascot-float {
+    animation: none !important;
+  }
+}

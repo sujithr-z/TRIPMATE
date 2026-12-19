@@ -1,112 +1,201 @@
+/* ===== INTRO: logo draws itself, letters rise, Hero hops in ===== */
 #intro {
-  background: #fbfff6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: #0f3d2e;
   z-index: 20;
-  transition: opacity 0.7s, background 0.7s;
-}
-
-#intro::before,
-#intro::after {
-  content: "";
-  position: absolute;
-  width: 24px;
-  height: 7px;
-  border-radius: 6px;
-  background: #a6e84c;
-  opacity: 0;
-  transition: opacity 0.8s;
-  box-shadow: 18px -3px 0 #a6e84c;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 80% at 50% 38%, #2d9496 0%, var(--teal) 35%, var(--teal-d) 100%);
+  color: var(--cream);
 }
 
 #intro::before {
-  left: 20%;
-  top: 30%;
-  transform: rotate(-62deg);
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(from 0deg at 50% 40%, #ffffff00, #ffffff14, #ffffff00 30%, #ffffff10, #ffffff00 70%);
+  animation: spinSlow 18s linear infinite;
+  opacity: 0;
+  transition: opacity 1.2s;
 }
 
-#intro::after {
-  right: 26%;
-  bottom: 30%;
-  transform: rotate(-30deg);
-}
-
-#intro.s2::before,
-#intro.s2::after {
+#intro.s1::before {
   opacity: 1;
 }
 
-#intro .word {
-  font-size: 40px;
-  font-weight: 600;
-  display: inline-block;
-  transform: translateX(-120%);
-  opacity: 0;
-  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s, width 0.8s, margin 0.8s;
-  overflow: hidden;
-  white-space: nowrap;
-  max-width: 200px;
-}
-
-#intro .leaf {
-  width: 68px;
-  height: 68px;
-  filter: drop-shadow(0 4px 6px #5aa83a55);
-  opacity: 0;
-  transform: scale(0.4) rotate(-40deg);
-  transition: all 0.9s;
-}
-
-#intro.s1 .word {
-  transform: none;
-  opacity: 1;
-}
-
-#intro.s1 .leaf {
-  opacity: 1;
-  transform: none;
-}
-
-#intro.s2 {
-  background: #dff3c9;
-}
-
-#intro.s2 .word {
-  max-width: 0;
-  opacity: 0;
-  margin-right: -10px;
-}
-
-#intro.s2 .leaf {
-  transform: scale(2.2);
-  animation: spinfade 2s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
-}
-
-@keyframes spinfade {
-  0% {
-    transform: scale(1) rotate(0);
-    opacity: 1;
+@keyframes spinSlow {
+  to {
+    rotate: 360deg;
   }
-  65% {
-    transform: scale(2.2) rotate(360deg);
-    opacity: 1;
+}
+
+.lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: -60px;
+  transition: translate 1s var(--ease), scale 1s var(--ease);
+}
+
+#intro.s3 .lockup {
+  translate: 0 -40px;
+  scale: 0.9;
+}
+
+.markWrap {
+  position: relative;
+  width: 96px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+}
+
+.markWrap .ring {
+  position: absolute;
+  inset: 8px -20px;
+  border-radius: 50%;
+  border: 2px solid #e4f3f655;
+  scale: 0.3;
+  opacity: 0;
+}
+
+#intro.s1 .ring {
+  animation: ringOut 1.6s var(--ease) 0.5s both;
+}
+
+@keyframes ringOut {
+  0% {
+    scale: 0.3;
+    opacity: 0.9;
   }
   100% {
-    transform: scale(2.8) rotate(540deg);
+    scale: 2.6;
     opacity: 0;
   }
 }
 
-#intro.s3 {
-  opacity: 0;
-  pointer-events: none;
+.mark {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px #06201f66);
 }
 
-@keyframes pulse {
+.mark .pin {
+  fill: var(--cream);
+  fill-opacity: 0;
+  stroke: var(--cream);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.mark .hole {
+  fill: var(--teal);
+  scale: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mark .leaf {
+  fill: #86e07a;
+  stroke: #2e8a52;
+  stroke-width: 1.4;
+  scale: 0;
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+}
+
+#intro.s1 .pin {
+  animation: draw 1.1s var(--ease) forwards, fillIn 0.6s ease 0.9s forwards;
+}
+
+#intro.s1 .hole {
+  animation: popIn 0.5s var(--pop) 1s forwards;
+}
+
+#intro.s1 .leaf {
+  animation: popIn 0.6s var(--pop) 1.2s forwards, sway 2.4s ease-in-out 1.8s infinite alternate;
+}
+
+@keyframes draw {
   to {
-    transform: scale(2.5) rotate(8deg);
+    stroke-dashoffset: 0;
   }
+}
+
+@keyframes fillIn {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes sway {
+  to {
+    rotate: 8deg;
+  }
+}
+
+.word {
+  display: flex;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.word span {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 26px;
+  rotate: 8deg;
+  filter: blur(6px);
+}
+
+#intro.s2 .word span {
+  animation: letterIn 0.7s var(--pop) forwards;
+  animation-delay: calc(var(--k) * 60ms);
+}
+
+@keyframes letterIn {
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    filter: none;
+  }
+}
+
+.tag {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity 0.9s 0.5s, translate 0.9s var(--ease) 0.5s;
+}
+
+#intro.s2 .tag {
+  opacity: 0.85;
+  translate: 0 0;
+}
+
+.introHero {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 110px;
+  margin-left: -55px;
+  translate: 0 160%;
+  transition: translate 0.9s var(--pop);
+}
+
+#intro.s3 .introHero {
+  translate: 0 0;
 }
