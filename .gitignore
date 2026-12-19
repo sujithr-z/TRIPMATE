@@ -1,0 +1,21 @@
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
