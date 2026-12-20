@@ -52,7 +52,7 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Goal**: A traveller submits a complete trip request in chat and receives 3 distinct day-by-day itinerary plans in the plan selector + day cards view.
 
-**Independent Test**: Submit `"4 days in Kerala in January, budget 30000 rupees, with friends"` and verify 3 plans appear, each with 4 day cards matching the destination.
+**Independent Test**: See spec.md → User Story 1 acceptance scenarios.
 
 ### Tests for User Story 1 (Backend)
 
@@ -87,7 +87,7 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Goal**: Incomplete requests trigger a friendly mascot follow-up question and quick-input panels (including a multi-day date range picker) until all 4 details are collected.
 
-**Independent Test**: Submit `"Plan a trip to Goa"`, confirm the mascot asks for missing dates, pick a start and end date, enter budget and travel style, and confirm 3 Goa plans are generated.
+**Independent Test**: See spec.md → User Story 2 acceptance scenarios.
 
 ### Tests for User Story 2
 
@@ -107,7 +107,7 @@ description: "Task list for 001-ai-trip-planner implementation"
 
 **Goal**: When AI generation fails or times out, the mascot displays a friendly error message and a Retry button without losing entered trip details.
 
-**Independent Test**: Simulate a `502 AI_UNAVAILABLE` response, confirm the mascot shows a friendly message with Retry, and confirm clicking Retry re-submits the preserved `TripRequest`.
+**Independent Test**: See spec.md → User Story 3 acceptance scenarios.
 
 ### Tests for User Story 3
 

@@ -1,4 +1,4 @@
-"""Single custom Python orchestrator agent backed by ProviderManager (Bedrock -> Hugging Face)."""
+"""Single custom Python orchestrator agent backed by ProviderManager (Bedrock -> Ollama) with grounded RAG context."""
 
 from datetime import date
 import re
@@ -17,13 +17,17 @@ from app.agents.tools import (
     search_hotels,
 )
 from app.integrations.llm import FailureKind, ProviderError, ProviderManager
+from app.rag import RagRetriever, get_default_retriever
 from app.schemas import ChatResponse, ItineraryPlan, TripRequest
 
 SYSTEM_PROMPT = (
     "You are Hero, TripMate's friendly AI travel planning companion. "
     "Given a complete TripRequest (destination, duration_days, budget, currency, travel_style), "
     "call the create_itinerary tool with exactly 3 distinct day-by-day plans tailored to the "
-    "destination and budget. Never invent booking confirmations."
+    "destination and budget. Ground every place name, landmark, and cost claim in the verified "
+    "knowledge context when it is provided, and never contradict it. Keep each day "
+    "description under 25 words. "
+    "Never invent booking confirmations."
 )
 
 TOOL_REGISTRY = {
@@ -38,6 +42,9 @@ TOOL_REGISTRY = {
 }
 
 
+MAX_TRIP_DAYS = 14  # matches TripRequest.duration_days le=14 constraint
+
+
 def compute_missing_fields(trip: TripRequest) -> list[str]:
     missing: list[str] = []
     if not trip.destination:
@@ -50,6 +57,21 @@ def compute_missing_fields(trip: TripRequest) -> list[str]:
     if trip.travel_style is None:
         missing.append("travel_style")
     return missing
+
+
+def _duration_exceeds_cap(trip: TripRequest) -> int | None:
+    """Return the requested day count if it exceeds MAX_TRIP_DAYS, otherwise None."""
+    if trip.duration_days is not None and trip.duration_days > MAX_TRIP_DAYS:
+        return trip.duration_days
+    if trip.start_date and trip.end_date:
+        from datetime import date as _date
+        try:
+            days = (_date.fromisoformat(trip.end_date) - _date.fromisoformat(trip.start_date)).days + 1
+            if days > MAX_TRIP_DAYS:
+                return days
+        except ValueError:
+            pass
+    return None
 
 
 def _build_follow_up(trip: TripRequest, missing: list[str]) -> str:
@@ -135,10 +157,38 @@ def extract_trip_fields(message: str, existing: TripRequest) -> TripRequest:
 
 
 class TripMateOrchestrator:
-    """Shared orchestrator used by both Bedrock and Hugging Face providers."""
+    """Shared orchestrator used by both Bedrock and Ollama providers, grounded in local RAG."""
 
-    def __init__(self, provider_manager: ProviderManager | None = None) -> None:
+    def __init__(
+        self,
+        provider_manager: ProviderManager | None = None,
+        retriever: RagRetriever | None = None,
+    ) -> None:
         self.provider_manager = provider_manager or ProviderManager()
+        self.retriever = retriever if retriever is not None else get_default_retriever()
+
+    def _rag_context(self, query: str) -> str:
+        """Build a compact verified-knowledge block for the system prompt."""
+        try:
+            chunks = self.retriever.retrieve(query)
+        except Exception:
+            return ""
+        if not chunks:
+            return ""
+        lines = [
+            "Verified destination knowledge (use these facts; do not contradict them):"
+        ]
+        for chunk in chunks:
+            doc = chunk.document
+            coords = doc.metadata.get("coordinates")
+            coord_note = (
+                f" (WGS84 lon/lat: {coords[0]}, {coords[1]})" if coords else ""
+            )
+            # Keep injected context compact so small local models stay inside their
+            # context window after adding the tool schema and generated plans JSON.
+            text = doc.text[:600].rsplit(". ", 1)[0] + "."
+            lines.append(f"- [{doc.title}] {text}{coord_note}")
+        return "\n".join(lines)
 
     def generate_plans(self, trip_request: TripRequest) -> list[ItineraryPlan]:
         trip = _normalize_duration(trip_request)
@@ -152,31 +202,58 @@ class TripMateOrchestrator:
                 ),
             }
         ]
-        response = self.provider_manager.generate(
-            messages=messages,
-            system_prompt=SYSTEM_PROMPT,
-            tools=[create_itinerary.TOOL_SPEC],
+        system_prompt = SYSTEM_PROMPT
+        rag_context = self._rag_context(
+            f"{trip.destination} {trip.duration_days} day itinerary "
+            f"{trip.travel_style} travel budget {trip.budget}"
         )
+        if rag_context:
+            system_prompt = f"{system_prompt}\n\n{rag_context}"
 
-        itinerary_call = next(
-            (tc for tc in response.tool_calls if tc.name == "create_itinerary"),
-            None,
-        )
+        # Small local models occasionally answer in prose, stringify the plans JSON,
+        # or return mismatched day counts; retry once with a reinforced instruction.
+        attempts = [
+            system_prompt,
+            (
+                f"{system_prompt}\n\nIMPORTANT: respond ONLY by calling the "
+                "create_itinerary tool with the complete plans JSON. The 'plans' "
+                "argument must be a JSON array (not a string) of exactly 3 plans, "
+                "each with exactly "
+                f"{trip.duration_days} day entries. Do not write prose."
+            ),
+        ]
+        response = None
+        itinerary_call = None
+        last_payload_error: Exception | None = None
+        for prompt in attempts:
+            response = self.provider_manager.generate(
+                messages=messages,
+                system_prompt=prompt,
+                tools=[create_itinerary.TOOL_SPEC],
+            )
+            itinerary_call = next(
+                (tc for tc in response.tool_calls if tc.name == "create_itinerary"),
+                None,
+            )
+            if itinerary_call is None:
+                continue
+            try:
+                return create_itinerary.create_itinerary(itinerary_call.arguments, trip)
+            except (ValidationError, ValueError) as exc:
+                last_payload_error = exc
+                continue
+
         if itinerary_call is None:
             raise ProviderError(
-                response.provider,
+                response.provider if response else self.provider_manager.fallback.name,
                 FailureKind.INVALID_RESPONSE,
                 "Model did not return a create_itinerary tool call",
             )
-
-        try:
-            return create_itinerary.create_itinerary(itinerary_call.arguments, trip)
-        except (ValidationError, ValueError) as exc:
-            raise ProviderError(
-                response.provider,
-                FailureKind.INVALID_RESPONSE,
-                f"Invalid itinerary payload: {exc}",
-            ) from exc
+        raise ProviderError(
+            response.provider if response else self.provider_manager.fallback.name,
+            FailureKind.INVALID_RESPONSE,
+            f"Invalid itinerary payload: {last_payload_error}",
+        ) from last_payload_error
 
     def handle_chat(
         self,
@@ -193,6 +270,23 @@ class TripMateOrchestrator:
                 missing_fields=missing,
                 follow_up_question=_build_follow_up(trip, missing),
                 trip_request=trip,
+                plans=None,
+                message=None,
+            )
+        # Soft-cap: if the requested duration exceeds 14 days, ask the user to
+        # shorten rather than silently failing Pydantic validation downstream.
+        over = _duration_exceeds_cap(trip)
+        if over is not None:
+            capped = trip.model_copy(update={"duration_days": None, "start_date": None, "end_date": None})
+            return ChatResponse(
+                status="needs_info",
+                missing_fields=["duration_days"],
+                follow_up_question=(
+                    f"I can plan trips of up to {MAX_TRIP_DAYS} days, but you asked for {over}. "
+                    f"Would you like me to plan {MAX_TRIP_DAYS} days instead, "
+                    "or choose a shorter duration?"
+                ),
+                trip_request=capped,
                 plans=None,
                 message=None,
             )

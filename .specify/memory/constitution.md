@@ -14,6 +14,16 @@ Sync Impact Report
 - Removed sections: None
 - Follow-up TODOs: None
 -->
+<!--
+Sync Impact Report
+- Version change: 2.0.0 -> 2.1.0
+- Rationale: MINOR — documents the Ollama local-fallback provider as a justified, constitution-compliant addition to the §VII Bedrock-primary architecture.
+- Context: `ProviderManager` in `backend/app/integrations/llm/manager.py` routes all production requests to Amazon Bedrock first. Ollama acts as a local development and circuit-breaker fallback only, reached only when (a) `BEDROCK_ENABLED=false` is explicitly set, (b) the Bedrock circuit breaker trips after two consecutive failures, or (c) the deployment has no AWS credentials. This satisfies §VII ("AI functionality MUST use … Amazon Bedrock tool calling") because Bedrock is the primary provider in every production deployment. The Ollama path preserves the same tool-calling interface and validation pipeline so the behaviour is identical from the orchestrator's perspective.
+- Governed by: §VI (Architecture Fidelity) — deviations must be documented here.
+- Modified principles: §VII extended with Ollama fallback rationale (see section below).
+- Removed sections: None
+- Follow-up TODOs: T021 CDK deploy + live smoke test must be completed before the feature is declared done.
+-->
 
 # TripMate Constitution
 
@@ -39,6 +49,8 @@ Every implemented feature, frontend component, FastAPI endpoint, and agent tool 
 
 ### VII. Orchestrator Agent & Validated Tool Execution
 AI functionality MUST use a single custom Python orchestrator agent with specialized Amazon Bedrock tool calling (NOT Amazon Bedrock Agents). The backend MUST validate every action and parameter requested by the agent before execution. Any booking or payment action MUST require explicit user confirmation before proceeding.
+
+**Local fallback (justified deviation, v2.1.0):** A local Ollama provider is permitted as a secondary fallback for development environments and circuit-breaker recovery, subject to these constraints: (1) Bedrock is always tried first in production (`BEDROCK_ENABLED=true` by default); (2) the Ollama path uses the same tool-call interface and validation pipeline as Bedrock; (3) `BEDROCK_ENABLED=false` must not be set in any production deployment or CDK stack; (4) any future change that makes Ollama the primary provider requires a MAJOR constitution amendment.
 
 ## Technology Stack & Architecture Constraints
 
@@ -73,4 +85,4 @@ This constitution supersedes ad-hoc practices for TripMate. All feature specific
   - `PATCH`: Clarifications, wording fixes, and non-semantic refinements.
 - **Compliance Review**: Every spec, plan, and code review SHOULD verify adherence to this constitution before proceeding to the next phase.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
+**Version**: 2.1.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-20

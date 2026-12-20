@@ -77,7 +77,7 @@ If the AI assistant fails to generate itinerary plans (for example, due to a tem
 - **FR-006**: Each generated plan MUST contain a plan title/theme and **day-by-day cards**, with one card per day of the requested trip duration (each card including day number/label, place name, and short description).
 - **FR-007**: System MUST render the generated plans inside the existing itinerary view (plan selector + day cards) while preserving the app's visual style, mascot expressions, and transitions.
 - **FR-008**: If plan generation fails, times out, or returns an invalid result, the system MUST display a friendly error message from the mascot and provide a **Retry** action that preserves all previously entered trip details.
-- **FR-009**: Out of scope for this feature slice: user login/authentication, saving trips across sessions, real interactive maps/navigation, and booking reservations.
+- **FR-009**: Out of scope for this feature slice: user login/authentication, saving trips across sessions, real interactive maps/navigation, and booking reservations. *(Cognito authentication gate is explicitly deferred to a future slice — see constitution §IV. No auth is required for this feature to be declared complete.)*
 
 ### Key Entities
 
@@ -93,7 +93,7 @@ If the AI assistant fails to generate itinerary plans (for example, due to a tem
 
 - **SC-001**: 100% of complete trip requests (containing destination, dates, budget, and travel style) return 3 distinct itinerary plans with day-by-day cards matching the requested number of days.
 - **SC-002**: 100% of incomplete trip requests missing one or more required details trigger a follow-up question rather than prematurely generating plans.
-- **SC-003**: Travellers can complete a multi-day trip planning request (from first message or date range selection to viewing all 3 plans) in under 30 seconds under normal conditions.
+- **SC-003**: Travellers can complete a multi-day trip planning request (from first message or date range selection to viewing all 3 plans) in under 30 seconds under normal conditions. *(Baseline: Bedrock Claude 3 Haiku in ap-south-1 — median end-to-end latency target. Local Ollama fallback is explicitly excluded from this SLA; it has no latency guarantee.)*
 - **SC-004**: When plan generation fails, 100% of failure states display a friendly mascot message and allow retrying without forcing the traveller to re-enter any trip details.
 - **SC-005**: The itinerary view displays dynamically generated plans for any requested destination (no hardcoded Kerala data shown for non-Kerala destinations).
 
