@@ -1,5 +1,5 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { planSchema, SAMPLE_TRIP_ID, type Trip, type TripPlan } from "./trip";
 
@@ -115,7 +115,7 @@ function rowToTrip(row: {
 }
 
 export async function fetchTrip(id: string): Promise<Trip | null> {
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("trips")
     .select("id, prompt, title, destination, plan, created_at")
     .eq("id", id)
@@ -126,7 +126,7 @@ export async function fetchTrip(id: string): Promise<Trip | null> {
 
 export async function fetchTrips(ids: string[]): Promise<Trip[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("trips")
     .select("id, prompt, title, destination, plan, created_at")
     .in("id", ids)
@@ -297,7 +297,7 @@ export async function runAssistant(input: {
   };
 
   if (current && current.id !== SAMPLE_TRIP_ID) {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await supabase
       .from("trips")
       .update({ ...values, updated_at: new Date().toISOString() })
       .eq("id", current.id)
@@ -308,7 +308,7 @@ export async function runAssistant(input: {
     return { kind: "trip", reply, trip };
   }
 
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("trips")
     .insert({ ...values, prompt: input.message })
     .select("id, prompt, title, destination, plan, created_at")

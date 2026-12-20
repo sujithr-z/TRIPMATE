@@ -6,9 +6,9 @@ frontend:
         - cd frontend && npm install
     build:
       commands:
-        - cd frontend && npm run build
+        - cd frontend && NITRO_PRESET=aws-amplify npm run build
   artifacts:
-    baseDirectory: frontend/.output/public
+    baseDirectory: frontend/.amplify-hosting
     files:
       - '**/*'
   cache:
