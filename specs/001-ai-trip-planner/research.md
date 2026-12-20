@@ -15,6 +15,15 @@
 - **Alternatives considered**:
   - Amazon Bedrock Agents: explicitly ruled out by Constitution v2.0.0.
 
+## 2a. Local Ollama Fallback Provider
+
+- **Decision**: A `ProviderManager` wraps both `BedrockAdapter` (primary) and `OllamaAdapter` (fallback). When `BEDROCK_ENABLED=false` or no AWS credentials are detected, `ProviderManager` routes directly to Ollama without attempting Bedrock. A `CircuitBreaker` prevents repeated Bedrock failures from blocking generation.
+- **Rationale**: Enables local development and offline testing without AWS credentials. Bedrock remains primary in any deployed environment. The fallback is controlled by `LocalGenerationPolicy.bedrock_credentials_present()` — a pure env-inspection, no network call.
+- **Constitution note**: §VII amendment required to formally permit this pattern (tracked as finding C1 in remediation sprint). Amendment wording is in `plan.md § Remediation Sprint`.
+- **Alternatives considered**:
+  - Ollama-only: ruled out — Bedrock must remain primary per constitution.
+  - Feature-flag per request: unnecessary overhead; credential presence is a sufficient gate.
+
 ## 3. Initial Endpoints & Placeholder Routes
 
 - **Decision**: Implement `POST /api/chat` and `POST /api/itinerary/generate` first. Scaffold the remaining routers from `docs/architecture.md` as typed FastAPI stub routes returning `501 Not Implemented` (or clearly marked placeholder responses) so the repository structure is ready for P0/P1/P2 features.

@@ -4,17 +4,31 @@
 !.env.example
 *.env
 !*.env.example
+frontend/env
+frontend/.wrangler/
+frontend/.lovable/
+frontend/.output/
+infrastructure/cdk/cdk.out/
+backend/last_chat.json
+backend/ollama_direct.json
+backend/plans_live.txt
+backend/plans_raw.txt
+backend/uvicorn.*.log
+cache/
 
 # Node / Next.js
 node_modules/
 .next/
 out/
+frontend/public/cesium/
+frontend/public/draco/
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+backend/app/rag/knowledge/.runtime/
 
 # OS / Editor
 .DS_Store

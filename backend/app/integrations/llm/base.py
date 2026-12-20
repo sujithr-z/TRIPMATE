@@ -51,7 +51,7 @@ class NormalizedLLMResponse(BaseModel):
 
 
 class LLMProvider(ABC):
-    """Common interface implemented by Bedrock and Hugging Face adapters."""
+    """Common interface implemented by the Bedrock and Ollama adapters."""
 
     name: str
 

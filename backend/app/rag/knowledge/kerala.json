@@ -1,0 +1,238 @@
+[
+  {
+    "id": "kochi-overview",
+    "title": "Kochi (Cochin) — gateway to Kerala",
+    "text": "Kochi, in Ernakulam district, is Kerala's main port city and the usual arrival gateway (Cochin International Airport at Nedumbassery, about 36 km northeast of the city). Highlights include Fort Kochi, Mattancherry, the Chinese fishing nets, Santa Cruz Basilica, St. Francis Church (India's oldest European church, where Vasco da Gama was first buried), and the Paradesi Synagogue on Jew Street. Kathakali performances run nightly at the Kerala Kathakali Centre near the Fort. The Ernakulam-to-Fort Kochi ferry costs under INR 10 and is the fastest way between the mainland and the Fort peninsula. Kochi Metro serves the mainland corridor from Aluva to Pettah.",
+    "metadata": {
+      "place": "Kochi",
+      "region": "Ernakulam",
+      "coordinates": [76.2673, 9.9312],
+      "best_time": "October to March",
+      "tags": ["kochi", "gateway", "fort kochi", "chinese fishing nets", "kathakali"]
+    }
+  },
+  {
+    "id": "fort-kochi-landmarks",
+    "title": "Fort Kochi and Mattancherry landmarks",
+    "text": "Fort Kochi's walkable heritage core clusters the Chinese fishing nets along the beach promenade (9.9658 N, 76.2421 E), St. Francis Church, and Santa Cruz Basilica. About 2 km south, Mattancherry holds the Dutch Palace (Mattancherry Palace, murals of the Ramayana), Jew Street, and the 16th-century Paradesi Synagogue (closed Fridays and Saturdays; modest dress required). Spice warehouses and antique shops line Jew Street. Allow half a day on foot; tuk-tuks shuttle between the Fort and Mattancherry for roughly INR 100-150.",
+    "metadata": {
+      "place": "Fort Kochi",
+      "region": "Ernakulam",
+      "coordinates": [76.2421, 9.9658],
+      "verified_landmarks": [
+        "Chinese fishing nets",
+        "St. Francis Church",
+        "Santa Cruz Basilica",
+        "Mattancherry Palace",
+        "Paradesi Synagogue"
+      ],
+      "tags": ["heritage", "walking tour", "mattancherry", "jew street"]
+    }
+  },
+  {
+    "id": "munnar-overview",
+    "title": "Munnar — tea hills of the Western Ghats",
+    "text": "Munnar (about 1,600 m elevation) sits among rolling tea plantations roughly 130 km / 4 hours by road east of Kochi. Key sights: the Tata Tea Museum, Eravikulam National Park (home of the endangered Nilgiri tahr; the Rajamalai park typically closes February-March during calving season), Mattupetty Dam and dairy farm, Echo Point, Kundala Lake, Top Station viewpoints on the Kerala-Tamil Nadu border, and Attukad Waterfalls. Anamudi (2,695 m), the highest peak in South India, rises inside Eravikulam. Temperatures run 15-25 C most of the year and drop near 5-10 C in December-January, so pack a warm layer. Kolukkumalai, one of the world's highest organic tea estates, is reached by jeep at dawn.",
+    "metadata": {
+      "place": "Munnar",
+      "region": "Idukki",
+      "coordinates": [77.0595, 10.0889],
+      "distance_from_kochi_km": 130,
+      "best_time": "September to May",
+      "tags": ["munnar", "tea estates", "eravikulam", "anamudi", "hill station"]
+    }
+  },
+  {
+    "id": "alleppey-backwaters",
+    "title": "Alleppey (Alappuzha) — backwater houseboat capital",
+    "text": "Alleppey, about 53 km / 1.5 hours south of Kochi, is the hub of Kerala's backwaters. Kettuvallam houseboats cruise Punnamada Lake and the Vembanad canal network; a one-night cruise for two typically costs INR 8,000-25,000 including Kerala meals, with boarding around noon and checkout by 9 a.m. Daytime shikara rides through narrow canals suit shorter visits. Nearby: Kumarakom's bird sanctuary on Vembanad Lake (about 32 km), Marari (Mararikulam) beach, and the Nehru Trophy Snake Boat Race held on Punnamada Lake each August. Avoid houseboating in heavy monsoon weeks when canals flood.",
+    "metadata": {
+      "place": "Alleppey",
+      "region": "Alappuzha",
+      "coordinates": [76.3363, 9.4989],
+      "distance_from_kochi_km": 53,
+      "best_time": "October to March",
+      "tags": ["alleppey", "alappuzha", "backwaters", "houseboat", "kumarakom", "snake boat race"]
+    }
+  },
+  {
+    "id": "varkala-cliff-beach",
+    "title": "Varkala — cliff-backed beach town",
+    "text": "Varkala's Papanasam Beach lies beneath a 20-30 m laterite cliff (about 8.7379 N, 76.7163 E) lined with cafes and guesthouses, the only such cliff beach on Kerala's coast. The 2,000-year-old Janardanaswamy Temple adjoins the beach's northern steps, and Sivagiri Mutt, the samadhi of social reformer Sree Narayana Guru, sits 3 km inland. Kappil Lake, where backwaters meet the sea, is 6 km north. Trains connect Varkala Junction to Kochi (about 3 hours) and to Kollam and Thiruvananthapuram. Varkala is roughly 160 km / 4 hours from Kochi and 45 km from Kovalam. Monsoon high tides periodically close parts of the cliff walk.",
+    "metadata": {
+      "place": "Varkala",
+      "region": "Thiruvananthapuram",
+      "coordinates": [76.7163, 8.7379],
+      "best_time": "October to March",
+      "tags": ["varkala", "papanasam beach", "cliff", "janardanaswamy temple", "sivagiri mutt"]
+    }
+  },
+  {
+    "id": "periyar-thekkady",
+    "title": "Thekkady and Periyar Tiger Reserve",
+    "text": "Thekkady (about 9.6011 N, 77.1611 E), beside Periyar Lake in Idukki district, is the base for Periyar Tiger Reserve. Forest Department boat rides on the lake and guided nature walks operate daily; elephants, gaur, sambar, and otters are commonly seen, tigers rarely. Bamboo rafting and border hiking require advance permits. Surrounding spice plantations (cardamom, pepper, vanilla) offer guided tours, and Kalaripayattu and Kathakali shows run evenings in Kumily town. Thekkady is about 160 km / 4.5 hours by road from Kochi and 110 km from Munnar.",
+    "metadata": {
+      "place": "Thekkady",
+      "region": "Idukki",
+      "coordinates": [77.1611, 9.6011],
+      "tags": ["periyar", "thekkady", "tiger reserve", "wildlife", "spice plantation", "kumily"]
+    }
+  },
+  {
+    "id": "wayanad-highlights",
+    "title": "Wayanad — caves, peaks, and coffee country",
+    "text": "Wayanad district in the northern Western Ghats centres on Kalpetta (11.6027 N, 76.0818 E). Highlights: Edakkal Caves with Neolithic petroglyphs (steep 45-minute climb; closed Mondays), Chembra Peak's heart-shaped lake day trek (permits from Meppadi forest office), Banasura Sagar Dam (India's largest earth dam), Soochipara and Meenmutty waterfalls, Pookode Lake, and Muthanga Wildlife Sanctuary. The region grows coffee, pepper, and tea; homestays are the classic accommodation. Wayanad is about 280 km / 7 hours from Kochi, so pair it with Calicut (Kozhikode, 85 km) for onward travel.",
+    "metadata": {
+      "place": "Wayanad",
+      "region": "Wayanad",
+      "coordinates": [76.0818, 11.6027],
+      "best_time": "October to May",
+      "tags": ["wayanad", "edakkal caves", "chembra peak", "banasura sagar", "homestay"]
+    }
+  },
+  {
+    "id": "kovalam-beaches",
+    "title": "Kovalam — lighthouse beach south of Trivandrum",
+    "text": "Kovalam, 16 km from Thiruvananthapuram, curves around Lighthouse Beach (8.4004 N, 76.9789 E) with its red-and-white striped Vizhinjam lighthouse open to climbers at sunset, plus Hawa (Eve's) Beach and Samudra Beach. Surfing lessons, ayurvedic massage centres, and catamaran rides are the staples. Kovalam is 45 km / 1.5 hours from Varkala along the coastal highway and about 5 km from Vizhinjam's rock-cut cave temple. Padmanabhaswamy Temple in Trivandrum city requires traditional dress and non-Hindu entry restrictions.",
+    "metadata": {
+      "place": "Kovalam",
+      "region": "Thiruvananthapuram",
+      "coordinates": [76.9789, 8.4004],
+      "tags": ["kovalam", "lighthouse beach", "vizhinjam", "trivandrum", "padmanabhaswamy"]
+    }
+  },
+  {
+    "id": "athirappilly-falls",
+    "title": "Athirappilly and Vazhachal waterfalls",
+    "text": "Athirappilly Falls, where the Chalakudy River drops about 24 m in a wide cascade nicknamed the 'Indian Niagara', lies about 70 km / 2 hours northeast of Kochi (10.2850 N, 76.5890 E), just inside Thrissur district. Vazhachal Falls is 5 km downstream. Best flow is June-September during monsoon; the rim trail through the Sholayar reserve forest offers hornbill and gaur sightings. This is the standard add-on for a Kochi day trip.",
+    "metadata": {
+      "place": "Athirappilly",
+      "region": "Thrissur",
+      "coordinates": [76.589, 10.285],
+      "best_time": "June to September",
+      "tags": ["athirappilly", "waterfalls", "day trip from kochi", "vazhachal"]
+    }
+  },
+  {
+    "id": "bekal-fort",
+    "title": "Bekal Fort — Kasaragod sea fort",
+    "text": "Bekal Fort (12.4382 N, 75.0500 E) is Kerala's largest and best-preserved fort, a 17th-century laterite keyhole-shaped stronghold above the Arabian Sea in Kasaragod district, about 60 km from Mangalore and 350 km from Kochi. The observation towers, sea-facing bastions, and Bekal Beach make it the anchor sight of north Kerala. Pair with Valiyaparamba backwaters and Theyyam ritual performances (season October to May) further inland.",
+    "metadata": {
+      "place": "Bekal",
+      "region": "Kasaragod",
+      "coordinates": [75.05, 12.4382],
+      "tags": ["bekal fort", "kasaragod", "north kerala", "theyyam"]
+    }
+  },
+  {
+    "id": "kerala-food-guide",
+    "title": "Kerala food — what to eat and where",
+    "text": "Signature dishes: Kerala sadya (banquet of 20+ dishes on a banana leaf, central to Onam in August-September), Karimeen pollichathu (pearl spot fish marinated and grilled in banana leaf), fish moilee and red fish curry with kudampuli, appam with stew, Malabar parotta with beef fry or kozhi curry, puttu with kadala curry, thoran, and payasam. Kochi and Malabar (Kozhikode) are the best food cities; Malabar biryani from Thalassery is the iconic rice dish. toddy-shop curries along the Alleppey backwaters pair coconut-palm toddy with local fish. Breakfast everywhere runs on appam-puttu-idli combos under INR 100.",
+    "metadata": {
+      "place": "Kerala",
+      "coordinates": [76.2673, 9.9312],
+      "tags": ["food", "sadya", "karimeen", "appam", "malabar parotta", "thalassery biryani"]
+    }
+  },
+  {
+    "id": "kerala-travel-seasons",
+    "title": "When to visit Kerala — seasons and monsoon",
+    "text": "October to March is the peak season: dry, 24-32 C on the coast, cool in Munnar. The southwest monsoon runs roughly June to August, heavy in the hills and along the coast; houseboat and trekking options shrink but ayurvedic treatments are traditionally considered most effective then (Karkidaka season), and prices drop. The northeast monsoon brings lighter rain to the south in October-November. Festival calendar: Onam (August-September, statewide), Thrissur Pooram elephants-and-umbrellas pageant (April-May at 10.5268 N, 76.2136 E), Nehru Trophy boat race (August, Alleppey), Theyyam season (October-May, north Kerala).",
+    "metadata": {
+      "place": "Kerala",
+      "tags": ["best time to visit", "monsoon", "onam", "thrissur pooram", "festivals"]
+    }
+  },
+  {
+    "id": "kerala-transport-tips",
+    "title": "Getting around Kerala — transport tips",
+    "text": "Kochi (COK) and Kozhikode (CCJ) are the main airports; Thiruvananthapuram (TRV) serves the south. Indian Railways' coastal trunk line connects Kochi-Alleppey-Kollam-Varkala-Trivandrum with frequent trains; Varkala Junction is on this line. KSRTC and private buses cover all towns cheaply. Autos rarely use meters for tourists, so agree the fare first or use ride-hailing apps in Kochi and Trivandrum. Hill drives (Kochi-Munnar, Kochi-Thekkady) take 4-4.5 hours on winding roads: schedule buffer time and motion-sickness remedies. Typical road distances from Kochi: Alleppey 53 km, Munnar 130 km, Thekkady 160 km, Wayanad 280 km, Varkala 160 km via road (about 4 hours).",
+    "metadata": {
+      "place": "Kerala",
+      "tags": ["transport", "trains", "autos", "road distances", "airports"]
+    }
+  },
+  {
+    "id": "kerala-budget-guide",
+    "title": "Kerala trip budget guidance (INR)",
+    "text": "Per-day reference costs: backpacker homestays INR 800-1,500, mid-range hotels INR 2,500-5,000, heritage properties and lake resorts INR 7,000+. Houseboats INR 8,000-25,000 per night including meals. Kerala sadya thali lunch INR 150-300; mid-range dinner for two INR 800-1,500. Autos inside a city INR 50-200; Kochi-Munnar taxi about INR 3,000-4,500 one way. Eravikulam entry roughly INR 125-150 for Indians plus jeep fees at Kolukkumalai. A comfortable 5-day Kochi-Munnar-Alleppey trip for two lands around INR 35,000-55,000 excluding flights; add houseboat and ayurveda splurges on top.",
+    "metadata": {
+      "place": "Kerala",
+      "tags": ["budget", "costs", "houseboat price", "hotel price", "food price"]
+    }
+  },
+  {
+    "id": "kerala-ayurveda-culture",
+    "title": "Ayurveda, Kathakali, and Kerala culture",
+    "text": "Kerala hosts India's densest cluster of ayurvedic hospitals and spas; monsoon (June-August) is the classical treatment season, and credible centres employ BAMS-certified physicians. Kathakali performances with makeup observation start early evening at Kochi's Kerala Kathakali Centre and cultural centres in Thekkady and Kumily; Kalaripayattu martial-arts shows run alongside. Kovalam and Varkala specialise in yoga teacher training. Theyyam possession rituals light up north Kerala temples October-May. Respect temple dress codes: Kerala shrines usually require traditional attire and restrict entry for non-Hindus at sanctums.",
+    "metadata": {
+      "place": "Kerala",
+      "tags": ["ayurveda", "kathakali", "kalaripayattu", "theyyam", "culture", "temples"]
+    }
+  },
+  {
+    "id": "kerala-safety-etiquette",
+    "title": "Kerala travel safety and etiquette",
+    "text": "Tap water is not potable: use bottled or filtered water. Swim only where lifeguards are posted; Varkala and Kovalam have seasonal rip currents and monsoon-season swimming bans. Carry cash in rural and hill areas as UPI works widely but card acceptance is patchy in homestays. Leeches appear on monsoon treks; salt or socks help. Dress modestly outside beaches, cover shoulders and knees at temples, and remove footwear before entering shrines and many homes. Elephant interactions at festivals are free but keep distance. Emergency numbers: 112 (all-in-one India helpline), 108 (ambulance).",
+    "metadata": {
+      "place": "Kerala",
+      "tags": ["safety", "etiquette", "water", "swimming", "emergency"]
+    }
+  },
+  {
+    "id": "kumarakom-backwaters",
+    "title": "Kumarakom — bird sanctuary and Vembanad backwaters",
+    "text": "Kumarakom, 14 km west of Kottayam on Vembanad Lake, pairs a bird sanctuary (open-billed storks, herons, migratory ducks October-February) with houseboat cruises and paddy-field views. It is about 32 km from Alleppey and the quieter alternative for backwater stays.",
+    "metadata": {
+      "place": "Kumarakom",
+      "region": "Kottayam",
+      "coordinates": [76.4293, 9.6136],
+      "tags": ["kumarakom", "backwaters", "bird sanctuary", "vembanad", "houseboat"]
+    }
+  },
+  {
+    "id": "kottayam-city",
+    "title": "Kottayam — spice capital and backwater gateway",
+    "text": "Kottayam, known for its rubber and spice estates, is the rail-and-road junction between Kumarakom, Alleppey, and Munnar. The CSI Valiapally (St. Mary's Kottayam Church, 1550) has Portuguese murals. Kottayam railway station is on the coastal trunk line; Ernakulam Junction (Kochi) is about 65 km north.",
+    "metadata": {
+      "place": "Kottayam",
+      "region": "Kottayam",
+      "coordinates": [76.5222, 9.5916],
+      "tags": ["kottayam", "rubber estates", "spice", "church", "rail hub"]
+    }
+  },
+  {
+    "id": "vagamon-hills",
+    "title": "Vagamon — cool meadows and pine forests",
+    "text": "Vagamon, about 55 km east of Kottayam and 1,100 m above sea level in Idukki district, is a small hill station with rolling tea and pine-covered meadows popular for paragliding and trekking. Kurisumala Ashram and the Murugan temple sit on prominent hilltops. Access is via the Erattupetta-Vagamon road; nearest railway is Kottayam (60 km).",
+    "metadata": {
+      "place": "Vagamon",
+      "region": "Idukki",
+      "coordinates": [76.9093, 9.6865],
+      "tags": ["vagamon", "hill station", "paragliding", "meadows", "pine forest"]
+    }
+  },
+  {
+    "id": "thrissur-pooram",
+    "title": "Thrissur — cultural capital and Pooram festival",
+    "text": "Thrissur (Trichur), 74 km north of Kochi, is known as Kerala's cultural capital. The annual Thrissur Pooram (April-May) at Vadakkunnathan Temple (10.5268 N, 76.2136 E) draws 15 decorated elephants carrying parasols with fireworks over two days and is the grandest elephant procession in India. The Kerala Sangeetha Nadaka Academy and Sahitya Akademi are here.",
+    "metadata": {
+      "place": "Thrissur",
+      "region": "Thrissur",
+      "coordinates": [76.2136, 10.5268],
+      "best_time": "April to May (Pooram) or October to March (general)",
+      "tags": ["thrissur", "pooram", "elephants", "cultural capital", "festivals"]
+    }
+  },
+  {
+    "id": "kozhikode-malabar",
+    "title": "Kozhikode (Calicut) — Malabar city and food hub",
+    "text": "Kozhikode, about 220 km north of Kochi via the coastal highway, is the main city of north Kerala (Malabar). Vasco da Gama landed at Kappad beach 16 km north in 1498. The city is famous for Thalassery biryani, fish curry, Malabar halwa, and the Kozhikode Matha sweet shops. Calicut Beach, the Pazhassiraja Museum, and Mananchira Square are in the city; Wayanad is 85 km east. Calicut International Airport (CCJ) is 23 km south.",
+    "metadata": {
+      "place": "Kozhikode",
+      "region": "Kozhikode",
+      "coordinates": [75.7804, 11.2588],
+      "tags": ["kozhikode", "calicut", "malabar", "biryani", "food", "kappad", "north kerala"]
+    }
+  }
+]

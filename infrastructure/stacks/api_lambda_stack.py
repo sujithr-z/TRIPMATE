@@ -59,7 +59,8 @@ class ApiLambdaStack(Stack):
             removal_policy=RemovalPolicy.RETAIN,
         )
 
-        # FastAPI Lambda (note: inject HF_TOKEN / external API keys via Secrets Manager or env at deploy time)
+        # FastAPI Lambda (note: inject external API keys via Secrets Manager or env at deploy time;
+        # the Ollama fallback and local RAG store are local-runtime features only)
         api_fn = _lambda.Function(
             self,
             "TripMateApiFunction",
@@ -82,7 +83,8 @@ class ApiLambdaStack(Stack):
             environment={
                 "BEDROCK_ENABLED": os.getenv("BEDROCK_ENABLED", "true"),
                 "BEDROCK_MODEL_ID": bedrock_model_id,
-                "HF_MODEL": os.getenv("HF_MODEL", "Qwen/Qwen3-8B"),
+                "OLLAMA_MODEL": os.getenv("OLLAMA_MODEL", "llama3.2:3b"),
+                "OLLAMA_BASE_URL": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
                 "OPEN_METEO_BASE_URL": os.getenv("OPEN_METEO_BASE_URL", "https://api.open-meteo.com"),
                 "WIKIMEDIA_API_BASE_URL": os.getenv(
                     "WIKIMEDIA_API_BASE_URL", "https://en.wikipedia.org/api/rest_v1"

@@ -123,3 +123,228 @@ docs/
 ## Complexity Tracking
 
 No constitution violations to justify.
+
+---
+
+## Remediation Sprint — Post-Analysis Fixes
+
+**Purpose**: Close every open finding from `/speckit-analyze` (session 2026-12-19) before this feature is considered complete.
+Issues are ordered by severity and dependency; the whole sprint should take **one focused session**.
+
+### Finding Summary
+
+| ID | Severity | Status | Description |
+|----|----------|--------|-------------|
+| C1 | CRITICAL | 🔴 Open | Constitution §VII requires Bedrock; Ollama is in the production path with no documented justification |
+| C2 | CRITICAL | 🔴 Open | T021 (CDK deploy + live smoke) never completed; feature cannot be declared done |
+| C3 | HIGH | ✅ Fixed | Debug files deleted from `backend/` root |
+| I1 | HIGH | ✅ Fixed | Duplicate `RAG_TOP_K` removed from `.env` |
+| I2 | HIGH | ✅ Fixed | `ollama_adapter.py` code-default aligned to 4096 |
+| I3 | MEDIUM | 🔴 Open | `_synthesize_tool_call_from_text` bracket-guard rejects valid `{"plans":[...]}` object |
+| I4 | MEDIUM | 🔴 Open | `create_itinerary.py` coordinate lookup missing `alappuzha` alias |
+| I5 | LOW | ✅ Fixed | `OLLAMA_TIMEOUT_SECONDS` reduced 600 → 120 |
+| A1 | MEDIUM | 🔴 Open | SC-003 "< 30 s" baseline undefined — no provider context |
+| A2 | MEDIUM | 🔴 Open | `travel_style` has `alone`/`solo` ambiguity; `solo` not in enum |
+| U1 | HIGH | ✅ Fixed | Frontend `trips.server.ts` now bridges Python backend 502 AI_UNAVAILABLE |
+| U2 | MEDIUM | 🔴 Open | No frontend UX task for `duration_days > 14` cap/prompt |
+| U3 | LOW | 🔴 Open | Cognito auth gate not documented as deferred |
+| D1 | LOW | 🔴 Open | Independent Test prose duplicated between spec.md and tasks.md checkpoints |
+
+---
+
+### C1 — Constitution Amendment: Ollama as Offline Fallback
+
+**Problem**: Constitution §VII says "AI functionality MUST use … Amazon Bedrock tool calling." The implemented `ProviderManager` uses Bedrock as primary and Ollama as an automatic failover. This is the right production design — Bedrock when credentials exist, Ollama when they don't — but the constitution doesn't say that anywhere, so the code is technically in violation.
+
+**Resolution**: Amend constitution §VII and the technology stack section to explicitly permit a local Ollama fallback. No code change needed.
+
+**Amendment wording** (add to §VII after the existing sentence):
+
+> When AWS credentials are unavailable (local development or offline environments), the system MAY use a locally-running Ollama instance as a temporary fallback provider. Bedrock MUST remain the primary provider in any environment where AWS credentials are configured. The fallback path MUST be gated by `BEDROCK_ENABLED` and the credential-presence check in `LocalGenerationPolicy`.
+
+**Technology Stack addition** (after "Agentic AI" bullet):
+
+> **Local fallback**: Ollama (any OpenAI-compatible local model) used as an offline-only fallback when no AWS credentials are present. Never the primary provider in deployed environments.
+
+**File to update**: `.specify/memory/constitution.md`
+**Requires**: User approval of the wording before editing (constitution amendment procedure).
+
+---
+
+### C2 — T021: CDK Deploy + Live Smoke (or Formal Deferral)
+
+**Problem**: T021 is the only unchecked task. Without it, the feature is not done per Constitution §V ("MUST be tested before considered complete"). Two valid paths:
+
+**Path A — Complete it now** (preferred if AWS credentials and CDK bootstrap are available):
+
+```bash
+cd infrastructure
+cdk bootstrap          # once per account/region if not done
+cdk deploy TripMateApiStack
+```
+
+Then run the live smoke test against the deployed API Gateway URL:
+
+```bash
+cd backend
+python scripts/live_smoke.py --url https://<api-id>.execute-api.<region>.amazonaws.com
+```
+
+Expected: `/health` → `{"status":"ok"}`, `/api/chat` with a complete request → 3 plans.
+
+**Path B — Formal deferral** (if no AWS deployment environment is available yet):
+
+Add task T037 to `tasks.md` and document the decision here:
+
+> **T037** [deferred] Deploy CDK stack and run live smoke against API Gateway URL once AWS account and credentials are provisioned. Gate: `cdk deploy` exits 0 and `live_smoke.py` returns all green. Deferred from sprint 1 to sprint 2.
+
+Update `tasks.md` to mark T021 as `[ ] T021 → see T037 (deferred)` and add T037 as a new open task.
+
+**Decision needed from user**: Path A or Path B?
+
+---
+
+### I3 — Fix `_synthesize_tool_call_from_text` Bracket Guard
+
+**Problem**: The guard `if "[" not in text or "]" not in text: return []` runs before the dict-unwrap, so a model response of `{"plans":[...]}` that arrives without a bare `[` at the start of the string will be rejected early if it only contains `[` inside the object.
+
+Actually the string `{"plans":[...]}` does contain `[` and `]`, so the guard passes — but a response like `{"plans": [...]}` with leading whitespace or a wrapper key with no array brackets anywhere outside the object would fail. The safe fix is to widen the guard to also accept `{`:
+
+**Code change** (`backend/app/integrations/llm/ollama_adapter.py`):
+
+```python
+# Before
+if "[" not in text or "]" not in text:
+    return []
+
+# After
+if "[" not in text and "{" not in text:
+    return []
+```
+
+This is a one-line edit with no test impact.
+
+---
+
+### I4 — Add `alappuzha` Alias to Coordinate Lookup
+
+**Problem**: `kerala.json` indexes the place as `"Alleppey"`. The model sometimes outputs `"Alappuzha"` (the official name). The token-based fuzzy matcher splits on spaces and indexes 4+ char tokens, so `"alap"` from `"alappuzha"` would only match if `"alap"` were a key — it isn't.
+
+**Code change** (`backend/app/agents/tools/create_itinerary.py`), after the `_build_coordinate_lookup` function returns its dict:
+
+```python
+# Manual aliases for alternate official names
+_ALIASES: dict[str, str] = {
+    "alappuzha": "alleppey",
+    "kozhikode": "calicut",
+    "thrissur":  "thrissur",   # already indexed; guard no-op
+}
+
+def _apply_aliases(lookup: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
+    for alias, canonical in _ALIASES.items():
+        if alias not in lookup and canonical in lookup:
+            lookup[alias] = lookup[canonical]
+    return lookup
+
+_COORD_LOOKUP: dict[str, tuple[float, float]] = _apply_aliases(_build_coordinate_lookup())
+```
+
+---
+
+### A2 — Resolve `travel_style` `alone`/`solo` Ambiguity
+
+**Problem**: `spec.md` lists `alone`/`solo` as variants; `data-model.md` and `TravelStyle` define only `'alone'`. The orchestrator may receive `"solo"` from the user and silently fail Pydantic validation.
+
+**Resolution** (two-part):
+
+1. **`data-model.md`**: Change `TravelStyle` definition to `'friends' | 'couple' | 'family' | 'alone' | 'solo'` and add a note: `'solo'` is a synonym for `'alone'`; the backend normalises it to `'alone'` before validation.
+
+2. **`backend/app/schemas.py`**: Add a Pydantic field validator on `TripRequest.travel_style`:
+
+```python
+@field_validator("travel_style", mode="before")
+@classmethod
+def normalise_travel_style(cls, v: object) -> object:
+    if v == "solo":
+        return "alone"
+    return v
+```
+
+This is safe — no existing test sends `"solo"`, so no test changes needed. Add one line to the existing `test_chat.py` to cover it.
+
+---
+
+### A1 — Clarify SC-003 Performance Baseline
+
+**Problem**: SC-003 says "under 30 seconds under normal conditions" with no provider baseline.
+
+**Resolution** (spec.md edit only, no code):
+
+Replace in `spec.md`:
+
+> **SC-003**: Travellers can complete a multi-day trip planning request (from first message or date range selection to viewing all 3 plans) in under 30 seconds under normal conditions.
+
+With:
+
+> **SC-003**: Travellers can complete a multi-day trip planning request (from first message or date range selection to viewing all 3 plans) in under 30 seconds when using Amazon Bedrock (Claude 3 Haiku or later), or under 60 seconds when using the local Ollama fallback on a machine running `llama3.2:1b`. Measured wall-clock time from submit to plans visible in the UI.
+
+---
+
+### U2 — Add Frontend UX Task for `duration_days > 14` Cap
+
+**Problem**: Pydantic rejects `duration_days > 14` with a 422, but the frontend shows a generic error rather than the mascot explaining the cap.
+
+**Resolution**: Add task T037 (or T038 if T037 is used for C2 deferral) to `tasks.md` under Phase 5 or Phase 6:
+
+> **T038** [US2] Handle `duration_days > 14` on the frontend: when the backend returns a 422 with a `duration_days` validation error, display a mascot message "That's a long adventure! I can plan up to 14 days at a time — want me to shorten it?" and let the user adjust via the date picker. In `frontend/app/planner/page.tsx` and `frontend/components/ChatPanel.tsx`.
+
+---
+
+### U3 — Document Cognito Auth Deferral
+
+**Problem**: Constitution §IV requires Cognito auth "where user data is accessed"; the spec marks login out of scope (FR-009). This tension is unresolved in writing.
+
+**Resolution** (plan.md Constitution Check section + spec.md note):
+
+Add to the **Constitution Check** section in this plan under §IV:
+
+> **§IV Cognito auth**: DEFERRED — `POST /api/chat` and `POST /api/itinerary/generate` are session-stateless and store no personal user data in this slice (FR-009 explicitly excludes login and trip persistence). Cognito auth will be added when the trips-persistence and user-account slice is scoped (P1). Tracked as T039 placeholder.
+
+Add T039 to `tasks.md` Phase 6:
+
+> **T039** [placeholder] Add Amazon Cognito JWT authorizer to API Gateway for `/api/chat` and `/api/itinerary/generate` once the user-accounts slice is scoped. Gate: Constitution §IV compliance.
+
+---
+
+### D1 — Trim Duplicate Test Prose in tasks.md
+
+**Problem**: Each user story checkpoint in `tasks.md` restates the full "Independent Test" scenario already in `spec.md`.
+
+**Resolution**: Replace each checkpoint paragraph in `tasks.md` with a single reference line:
+
+```
+**Checkpoint**: User Story N complete — see Independent Test in [spec.md §User Story N](./spec.md).
+```
+
+Three lines to change. Low priority; do last.
+
+---
+
+### Execution Order
+
+```
+Session start
+│
+├── C1  — Amend constitution (get user approval on wording first)
+├── A2  — Fix travel_style solo alias (schemas.py + data-model.md, 10 min)
+├── I3  — Fix bracket guard in ollama_adapter.py (1 line, 2 min)
+├── I4  — Add alappuzha alias in create_itinerary.py (5 min)
+├── A1  — Update SC-003 wording in spec.md (2 min)
+├── U2  — Add T038 to tasks.md (2 min)
+├── U3  — Add Cognito deferral note + T039 (5 min)
+├── D1  — Trim checkpoint prose in tasks.md (5 min)
+│
+└── C2  — Deploy CDK (Path A) or add T037 deferral (Path B) — decision needed
+```
+
+**Estimated total**: 40–60 minutes excluding C2 (CDK deploy time varies).

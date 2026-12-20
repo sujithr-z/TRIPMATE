@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Outfit:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Outfit", ui-sans-serif, sans-serif;
+  --color-background: #f6ecdf;
+  --color-foreground: #2d2025;
+  --color-card: #fff8ef;
+  --color-card-foreground: #2d2025;
+  --color-popover: #fff8ef;
+  --color-popover-foreground: #2d2025;
+  --color-primary: #6935a5;
+  --color-primary-foreground: #fff8ef;
+  --color-secondary: #ead9cb;
+  --color-secondary-foreground: #2d2025;
+  --color-muted: #ead9cb;
+  --color-muted-foreground: #806b70;
+  --color-accent: #3187d7;
+  --color-accent-foreground: #fff8ef;
+  --color-destructive: #b94a4a;
+  --color-border: rgba(45, 32, 37, 0.12);
+  --color-input: rgba(45, 32, 37, 0.14);
+  --color-ring: #6935a5;
+  --color-day-1: #6935a5;
+  --color-day-2: #3187d7;
+  --color-day-3: #56a66b;
+  --color-day-4: #d6a35b;
+  --color-day-5: #d9507a;
+  --color-cloud: #fff8ef;
+  --color-sky-fg: #2d2025;
+  --color-sky-soft: #806b70;
+  --color-scrim: rgba(39, 22, 30, 0.82);
+  --color-on-scrim: #fff8ef;
+  --color-on-day: #fff8ef;
+
+  /* Side navigation */
+  --color-sidebar: #efe2d3;
+  --color-sidebar-foreground: #2d2025;
+  --color-sidebar-accent: #e2cdbb;
+  --color-sidebar-accent-foreground: #2d2025;
+
+  /* Opening splash and the clover mark */
+  --color-intro-paper: #fbf3e6;
+  --color-clover: #3f9d4f;
+  --color-clover-light: #8fd36f;
+  --color-clover-vein: #2f7d3e;
+  --color-clover-ink: #1f5a2e;
+}
+
+:root {
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  color: #2d2025;
+  background: #f6ecdf;
+
+  /* Used as var(--…) directly by components */
+  --sky-fg: #2d2025;
+  --sky-soft: #806b70;
+  --clover: #3f9d4f;
+  --intro-wash: radial-gradient(circle at 50% 50%, #d8f0c8 0%, #8fd36f 45%, #3f9d4f 100%);
+  --gradient-dawn: linear-gradient(160deg, #fde7d0 0%, #f6c9c0 50%, #c9dff0 100%);
+  --gradient-dusk: linear-gradient(180deg, #3a2a63 0%, #6935a5 55%, #d9507a 100%);
+}
+html, body, #root { min-height: 100%; margin: 0; }
+body { min-height: 100vh; overflow: hidden; }
+button, input, textarea { font: inherit; }
+
+/* ---------- General motion ---------- */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes pop {
+  0% { opacity: 0; transform: scale(.9) translateY(8px); }
+  60% { opacity: 1; transform: scale(1.04) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dot { 0%, 80%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-4px); opacity: 1; } }
+@keyframes streak {
+  0% { opacity: 0; transform: translate(0, 0) rotate(var(--streak-rot, 0deg)) scaleY(.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--streak-x, 0px), var(--streak-y, 100px)) rotate(var(--streak-rot, 0deg)) scaleY(1); }
+}
+.animate-float { animation: float 3.2s ease-in-out infinite; }
+.animate-drift { animation: drift 12s ease-in-out infinite; }
+.animate-pop { animation: pop .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.animate-rise { animation: rise .3s ease-out both; }
+.animate-dot { animation: dot 1.1s ease-in-out infinite; }
+.animate-streak { animation: streak 1.2s ease-out both; }
+
+.home-sky { background: radial-gradient(circle at 50% 36%, #fff8ef 0%, #f6ecdf 38%, #c9dff0 100%); }
+.glass-card { background: color-mix(in srgb, #fff8ef 84%, transparent); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 18px 50px rgba(39,22,30,.18); backdrop-filter: blur(18px); }
+.shadow-soft { box-shadow: 0 10px 28px rgba(39,22,30,.14); }
+.shadow-pop { box-shadow: 0 20px 42px rgba(39,22,30,.22); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- TripMate the bear: feelings ----------
+   Layers (outside in): .mascot-look follows the pointer, .mascot-swap plays when the feeling changes,
+   the poke layer plays one-shot reactions, and the image loops the current feeling. */
+.mascot-look {
+  transform-origin: 50% 90%;
+  transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lr, 0deg));
+  transition: transform .3s ease-out;
+}
+.mascot-swap { transform-origin: 50% 100%; animation: m-swap .35s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes m-swap { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+
+/* One-shot reactions to a tap */
+@keyframes m-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-9deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes m-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.08, .9); }
+  50% { transform: translateY(-22px) scale(.96, 1.06); }
+  80% { transform: translateY(0) scale(1.06, .94); }
+}
+@keyframes m-spin {
+  0% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes m-squish {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(1.12, .86); }
+  65% { transform: scale(.95, 1.06); }
+}
+.mascot-wiggle { transform-origin: 50% 100%; animation: m-wiggle .7s ease-in-out; }
+.mascot-hop { transform-origin: 50% 100%; animation: m-hop .7s ease-out; }
+.mascot-spin { transform-origin: 50% 55%; animation: m-spin .8s ease-in-out; }
+.mascot-squish { transform-origin: 50% 100%; animation: m-squish .55s ease-in-out; }
+
+/* Looping feelings */
+@keyframes m-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes m-listen {
+  0%, 100% { transform: rotate(3deg) translateY(0) scale(1); }
+  50% { transform: rotate(3deg) translateY(2px) scale(1.04); }
+}
+@keyframes m-think {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-6px); }
+}
+@keyframes m-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  40% { transform: translateY(-14px) scaleY(1.03); }
+  60% { transform: translateY(0) scaleY(.96); }
+}
+@keyframes m-party {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  20% { transform: translateY(-18px) rotate(-8deg); }
+  40% { transform: translateY(0) rotate(0) scale(1.05, .95); }
+  60% { transform: translateY(-18px) rotate(8deg); }
+  80% { transform: translateY(0) rotate(0); }
+}
+@keyframes m-shiver {
+  0%, 68%, 100% { transform: translate(0, 2px) rotate(0); }
+  72% { transform: translate(-3px, 2px) rotate(-2deg); }
+  76% { transform: translate(3px, 2px) rotate(2deg); }
+  80% { transform: translate(-3px, 2px) rotate(-2deg); }
+  84% { transform: translate(3px, 2px) rotate(2deg); }
+  88% { transform: translate(0, 2px) rotate(0); }
+}
+@keyframes m-startle {
+  0% { transform: scale(1); }
+  30% { transform: translateY(-18px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+.mascot-idle { animation: float 3.2s ease-in-out infinite; }
+.mascot-curious { transform-origin: 50% 100%; animation: m-sway 2.6s ease-in-out infinite; }
+.mascot-listening { transform-origin: 50% 100%; animation: m-listen 1.1s ease-in-out infinite; }
+.mascot-thinking { transform-origin: 50% 100%; animation: m-think 3s ease-in-out infinite; }
+.mascot-happy { transform-origin: 50% 100%; animation: m-bounce 1s ease-in-out infinite; }
+.mascot-celebrate { transform-origin: 50% 100%; animation: m-party 1.3s ease-in-out infinite; }
+.mascot-worried { transform-origin: 50% 100%; animation: m-shiver 2.8s ease-in-out infinite; }
+.mascot-surprised { transform-origin: 50% 100%; animation: m-startle .6s ease-out, float 3.2s ease-in-out .6s infinite; }
+
+/* Hearts, sparkles and drops that float up from a poke */
+@keyframes burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx, 0px), -64px) scale(1.1); }
+}
+.animate-burst { animation: burst 1.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

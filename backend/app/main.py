@@ -1,5 +1,6 @@
 """FastAPI application entrypoint and AWS Lambda (Mangum) handler."""
 
+import concurrent.futures
 import os
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def _load_local_env() -> None:
 
 _load_local_env()
 
-from app.api import bookings, chat, destinations, flights, hotels, itinerary, trips
+from app.api import bookings, chat, destinations, flights, hotels, itinerary, rag, trips
 
 app = FastAPI(title="TripMate API", version="0.1.0")
 
@@ -41,12 +42,43 @@ app.add_middleware(
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    """Return status plus non-blocking provider availability (5-second budget total)."""
+    from app.integrations.llm.ollama_adapter import OllamaAdapter
+    from app.integrations.llm.policy import LocalGenerationPolicy
+
+    policy = LocalGenerationPolicy()
+    ollama_adapter = OllamaAdapter()
+
+    bedrock_available: bool = False
+    ollama_available: bool = False
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        f_bedrock = pool.submit(policy.bedrock_credentials_present)
+        f_ollama = pool.submit(ollama_adapter.probe, 2.0)
+        try:
+            bedrock_available = f_bedrock.result(timeout=5)
+        except Exception:
+            bedrock_available = False
+        try:
+            ollama_available = f_ollama.result(timeout=5)
+        except Exception:
+            ollama_available = False
+
+    return {
+        "status": "ok",
+        "providers": {
+            "bedrock": bedrock_available,
+            "ollama": ollama_available,
+        },
+    }
 
 
 # Active P0 planner routers
 app.include_router(chat.router)
 app.include_router(itinerary.router)
+
+# Local RAG routers (retrieval + ingestion)
+app.include_router(rag.router)
 
 # Domain API routers
 app.include_router(trips.router)

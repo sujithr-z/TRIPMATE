@@ -13,7 +13,7 @@ from app.integrations.llm.base import (
     ProviderError,
 )
 from app.integrations.llm.bedrock_adapter import BedrockAdapter
-from app.integrations.llm.huggingface_adapter import HuggingFaceAdapter
+from app.integrations.llm.ollama_adapter import OllamaAdapter
 
 logger = logging.getLogger("tripmate.llm")
 
@@ -69,7 +69,7 @@ class CircuitBreaker:
 
 
 class ProviderManager:
-    """Selects Bedrock (primary) or Hugging Face (fallback) automatically."""
+    """Selects Bedrock (primary) or local Ollama (fallback) automatically."""
 
     def __init__(
         self,
@@ -85,8 +85,8 @@ class ProviderManager:
         self.primary = primary or BedrockAdapter(
             timeout_seconds=float(os.getenv("BEDROCK_TIMEOUT_SECONDS", "15"))
         )
-        self.fallback = fallback or HuggingFaceAdapter(
-            timeout_seconds=float(os.getenv("HF_TIMEOUT_SECONDS", "20"))
+        self.fallback = fallback or OllamaAdapter(
+            timeout_seconds=float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "300"))
         )
         self.max_retries = max_retries
         self.breaker = breaker or CircuitBreaker()

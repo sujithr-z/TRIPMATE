@@ -4,7 +4,9 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 
 from app.agents.orchestrator import TripMateOrchestrator, compute_missing_fields
+from app.api.support import ai_unavailable_body, run_generation_bounded
 from app.integrations.llm import ProviderError
+from app.integrations.llm.policy import LocalGenerationPolicy
 from app.schemas import ChatResponse, TripRequest
 
 router = APIRouter(prefix="/api/itinerary", tags=["itinerary"])
@@ -29,17 +31,14 @@ def generate_itinerary(
                 "message": f"Missing required trip details: {', '.join(missing)}",
             },
         )
+    policy = LocalGenerationPolicy()
     try:
-        plans = orchestrator.generate_plans(trip_request)
-    except ProviderError:
-        return JSONResponse(
-            status_code=502,
-            content={
-                "status": "error",
-                "code": "AI_UNAVAILABLE",
-                "message": "Oops, my travel compass got stuck! Want to give it another try?",
-            },
+        plans = run_generation_bounded(
+            lambda: orchestrator.generate_plans(trip_request),
+            policy,
         )
+    except ProviderError as exc:
+        return JSONResponse(status_code=502, content=ai_unavailable_body(exc, policy))
 
     return ChatResponse(
         status="ready",
