@@ -150,6 +150,9 @@ class OllamaAdapter(LLMProvider):
         # Accept text that contains either an array or an object — both carry plans.
         if "[" not in text and "{" not in text:
             return []
+        # Also accept objects like {"plans":[...]} even if no bare [ at root level
+        if "[" not in text and "{" in text:
+            pass  # fall through to parse attempt
         plans: Any = None
         try:
             plans = json.loads(text)

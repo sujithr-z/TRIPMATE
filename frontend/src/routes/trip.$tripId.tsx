@@ -1,4 +1,5 @@
 import { ClientOnly, createFileRoute, Link, type ErrorComponentProps, useRouter } from "@tanstack/react-router";
+import { DestinationScene } from "@/components/DestinationScene";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -204,7 +205,13 @@ function TripPage() {
 
       {explore ? (
         <>
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 bg-linear-to-b from-scrim to-transparent p-4 pb-16 text-on-scrim">
+          {/* Three.js destination scene fills the whole screen */}
+          <ClientOnly fallback={null}>
+            <DestinationScene place={explore} />
+          </ClientOnly>
+
+          {/* Top bar: title + exit button */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 bg-linear-to-b from-scrim/80 to-transparent p-4 pb-16 text-on-scrim">
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-widest opacity-80">3D exploration</p>
               <h2 className="truncate text-xl font-semibold lg:text-2xl">{explore.name}</h2>
@@ -218,7 +225,9 @@ function TripPage() {
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-scrim to-transparent p-5 pb-10 pt-20 text-on-scrim">
+
+          {/* Bottom: blurb + controls hint */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-scrim/80 to-transparent p-5 pb-10 pt-20 text-on-scrim">
             <div className="mx-auto flex max-w-3xl flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <p className="max-w-md text-sm leading-relaxed">{explore.blurb}</p>
               <p className="shrink-0 rounded-full bg-scrim px-4 py-2 text-sm">Drag to look around · pinch or scroll to zoom</p>
