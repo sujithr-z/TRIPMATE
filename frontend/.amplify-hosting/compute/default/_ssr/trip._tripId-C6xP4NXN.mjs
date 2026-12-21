@@ -1,6 +1,6 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react, t as require_jsx_runtime } from "../_libs/react.mjs";
-import { m as ClientOnly } from "../_libs/@tanstack/react-router~plan-DgrZfXSE~router-C_mE9i6D~trip._tripId-C6xP4NXN~trips-DBQ3~kki9bil5+[...].mjs";
+import { m as ClientOnly } from "../_libs/@tanstack/react-router~plan-DgrZfXSE~router-C_mE9i6D~trip._tripId-C6xP4NXN~trips-DBQ3~k3wmd593+[...].mjs";
 import { t as Link } from "../_libs/@tanstack/react-router~plan-DgrZfXSE~router-C_mE9i6D~trip._tripId-C6xP4NXN~trips-DBQ3~g7kbar0k+[...].mjs";
 import { i as useServerFn, r as rememberTrip } from "./recent-trips-C0UEVxyk.mjs";
 import { a as routeStops, n as dayClass, r as formatHours, s as tripDistance } from "./trip-kq0VSHXp.mjs";

@@ -1,6 +1,6 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/react.mjs";
-import { A as isRedirect } from "../_libs/@tanstack/react-router~plan-DgrZfXSE~router-C_mE9i6D~trip._tripId-C6xP4NXN~trips-DBQ3~buel1woc+[...].mjs";
+import { A as isRedirect } from "../_libs/@tanstack/react-router~plan-DgrZfXSE~router-C_mE9i6D~trip._tripId-C6xP4NXN~trips-DBQ3~gmikaonh+[...].mjs";
 import { t as useRouter } from "../_libs/tanstack__react-router.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/recent-trips-C0UEVxyk.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

@@ -3,11 +3,15 @@ frontend:
   phases:
     preBuild:
       commands:
-        - cd frontend && npm install
+        - cd frontend && npm ci
     build:
       commands:
         - cd frontend
         - export NITRO_PRESET=aws-amplify
+        - 'test -n "$VITE_SUPABASE_URL" || (echo "Missing Amplify environment variable: VITE_SUPABASE_URL" && exit 1)'
+        - 'test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || (echo "Missing Amplify environment variable: VITE_SUPABASE_PUBLISHABLE_KEY" && exit 1)'
+        - 'test -n "$SUPABASE_URL" || (echo "Missing Amplify environment variable: SUPABASE_URL" && exit 1)'
+        - 'test -n "$SUPABASE_PUBLISHABLE_KEY" || (echo "Missing Amplify environment variable: SUPABASE_PUBLISHABLE_KEY" && exit 1)'
         - npm run build
   artifacts:
     baseDirectory: frontend/.amplify-hosting
