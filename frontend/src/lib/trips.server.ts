@@ -173,28 +173,53 @@ type BackendUnavailableBody = {
   hint?: string;
 };
 
+/** Extracted trip fields returned by the backend when status === "ready". */
+type BackendTripRequest = {
+  destination?: string | null;
+  duration_days?: number | null;
+  budget?: number | null;
+  travel_style?: string | null;
+  currency?: string;
+};
+
+/** Full backend ChatResponse shape (200 OK). */
+type BackendChatResponse = {
+  status: "needs_info" | "ready" | "error";
+  follow_up_question?: string | null;
+  trip_request?: BackendTripRequest | null;
+  plans?: unknown[] | null;
+  message?: string | null;
+};
+
 /**
- * Call the TripMate Python backend's /api/chat endpoint when
- * VITE_TRIPMATE_API_URL is set. Maps the backend's response shapes to
- * AssistantResult so the rest of the UI can remain gateway-agnostic.
+ * Call the TripMate Python backend's /api/chat endpoint.
  *
- * On 502 AI_UNAVAILABLE the backend returns:
- *   { status:"error", code:"AI_UNAVAILABLE", message:"...", hint:"..." }
- * We surface that as { kind:"error", message, hint } so the caller can show
- * the hint text alongside the mascot's error state.
+ * "needs_info" — backend used Ollama to extract trip fields and needs more
+ *   info from the user. Return the follow-up question directly.
+ *
+ * "ready" — backend has all fields (destination, duration, budget, style).
+ *   Return a special sentinel so runAssistant can pass the enriched request
+ *   to the Lovable gateway, which generates the full TripPlan with places,
+ *   schedules, and coordinates.
+ *
+ * null — backend unreachable or returned an unexpected shape; fall through
+ *   to the Lovable gateway with the original message.
+ *
+ * On 502 AI_UNAVAILABLE: show the error hint from the backend.
  */
 async function askBackend(
   message: string,
   history: ChatTurn[],
   current: Trip | null,
-): Promise<AssistantResult | null> {
+): Promise<AssistantResult | { kind: "__backend_ready__"; enrichedMessage: string } | null> {
   const baseUrl = process.env["VITE_TRIPMATE_API_URL"];
-  if (!baseUrl) return null; // fall through to Lovable gateway
+  if (!baseUrl) return null;
 
   const payload = {
     message,
     history,
-    trip_request: current ? { destination: current.destination } : null,
+    // Send a minimal trip_request; the orchestrator fills in what it can from the message.
+    trip_request: current ? { destination: current.destination } : {},
   };
 
   let res: Response;
@@ -205,40 +230,54 @@ async function askBackend(
       body: JSON.stringify(payload),
     });
   } catch (err) {
-    console.error("[tripmate] backend unreachable", err);
-    return { kind: "error", message: "I couldn't reach my maps just now. Please check your connection and ask again." };
+    console.warn("[tripmate] backend unreachable, falling through to gateway", err);
+    return null; // silent fallback — gateway handles it
   }
 
   if (res.status === 502) {
     let body: BackendUnavailableBody | null = null;
     try { body = (await res.json()) as BackendUnavailableBody; } catch { /* ignore */ }
     if (body?.code === "AI_UNAVAILABLE") {
-      const result: AssistantResult = {
+      return {
         kind: "error",
         message: body.message ?? "Oops, my travel compass got stuck! Want to give it another try?",
         ...(body.hint !== undefined && { hint: body.hint }),
       };
-      return result;
     }
-    return { kind: "error", message: "The AI service is temporarily unavailable. Please try again in a moment." };
+    // Any other 502 — fall through silently to the gateway
+    return null;
   }
 
   if (!res.ok) {
-    console.error("[tripmate] backend error", res.status);
-    return { kind: "error", message: "I got a little lost just now. Please ask me again." };
+    console.warn("[tripmate] backend error", res.status, "— falling through to gateway");
+    return null;
   }
 
-  // 200 path — backend returns ChatResponse shape
-  let data: { status?: string; follow_up_question?: string | null; plans?: unknown[] | null } | null = null;
-  try { data = await res.json(); } catch { /* ignore */ }
-  if (!data) return { kind: "error", message: "I got a little lost just now. Please ask me again." };
+  let data: BackendChatResponse | null = null;
+  try { data = (await res.json()) as BackendChatResponse; } catch { return null; }
+  if (!data) return null;
 
   if (data.status === "needs_info") {
+    // Ollama extracted trip fields and needs more info — show the clarifying question.
     return { kind: "answer", reply: data.follow_up_question ?? "Could you tell me a bit more about your trip?" };
   }
 
-  // "ready" — plans array present; fall through to gateway path for now
-  // (full plan persistence via Supabase is handled by the gateway path below)
+  if (data.status === "ready" && data.trip_request) {
+    // Ollama collected all trip fields. Build an enriched message for the gateway
+    // so it generates the full plan (places, coordinates, schedule, tips) in one shot.
+    const tr = data.trip_request;
+    const days = tr.duration_days ?? 3;
+    const budget = tr.budget ? `budget ${tr.currency ?? "INR"} ${tr.budget}` : "";
+    const style = tr.travel_style ? `travelling as ${tr.travel_style}` : "";
+    const enriched = [
+      `Plan a ${days}-day trip to ${tr.destination ?? message}`,
+      budget,
+      style,
+    ].filter(Boolean).join(", ") + ".";
+    return { kind: "__backend_ready__", enrichedMessage: enriched };
+  }
+
+  // "error" or unexpected shape — fall through to gateway
   return null;
 }
 
@@ -254,10 +293,21 @@ export async function runAssistant(input: {
   }
 
   // Try the Python backend first (when VITE_TRIPMATE_API_URL is configured).
-  // On AI_UNAVAILABLE (502) it returns { kind:"error", hint } immediately so
-  // the caller can render the mascot error state with the setup hint.
+  // - "needs_info": Ollama asked a clarifying question → return it directly.
+  // - "__backend_ready__": Ollama collected all trip fields → pass enriched
+  //   message to gateway so it generates the full plan with places/coords/schedule.
+  // - null: backend unreachable → fall through to gateway with original message.
+  // - AssistantResult (error): surface backend error immediately.
   const backendResult = await askBackend(input.message, input.history, current);
-  if (backendResult !== null) return backendResult;
+  if (backendResult !== null) {
+    if (backendResult.kind === "__backend_ready__") {
+      // Use the enriched message (with destination, days, budget, style) for the
+      // gateway call so it generates a complete plan in one shot.
+      input = { ...input, message: backendResult.enrichedMessage };
+    } else {
+      return backendResult;
+    }
+  }
 
   let raw: string;
   try {
