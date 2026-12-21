@@ -18,6 +18,8 @@ export type TripMapHandle = {
   flyToPlace: (place: TripPlace) => void;
   zoomBy: (delta: number) => void;
   toggleTilt: () => void;
+  /** Returns the underlying MapLibre WebGL canvas for snapshotting. */
+  getCanvas: () => HTMLCanvasElement | null;
 };
 
 type Props = {
@@ -149,6 +151,7 @@ const TripMap = forwardRef<TripMapHandle, Props>(function TripMap(
       const map = mapRef.current;
       if (map) map.easeTo({ pitch: map.getPitch() > 20 ? 0 : 60, duration: 700 });
     },
+    getCanvas: () => mapRef.current?.getCanvas() ?? null,
   }));
 
   // Create the map once.

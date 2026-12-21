@@ -105,6 +105,8 @@ function TripPage() {
   const [selected, setSelected] = useState<number | null>(null);
   const [explore, setExplore] = useState<TripPlace | null>(null);
   const [layer, setLayer] = useState<MapLayerKind>("satellite");
+  // Snapshot canvas ref — captured when the user enters explore mode
+  const mapCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [mapOff, setMapOff] = useState(false);
   const [daysOpen, setDaysOpen] = useState(true);
   const [note, setNote] = useState<string | null>(null);
@@ -207,7 +209,7 @@ function TripPage() {
         <>
           {/* Three.js destination scene fills the whole screen */}
           <ClientOnly fallback={null}>
-            <DestinationScene place={explore} />
+            <DestinationScene place={explore} mapCanvasRef={mapCanvasRef} />
           </ClientOnly>
 
           {/* Top bar: title + exit button */}
@@ -416,7 +418,10 @@ function TripPage() {
               destination={trip.destination}
               onClose={() => setSelected(null)}
               onPlace={(place) => map.current?.flyToPlace(place)}
-              onExplore={(place) => setExplore(place)}
+              onExplore={(place) => {
+                mapCanvasRef.current = map.current?.getCanvas() ?? null;
+                setExplore(place);
+              }}
             />
           )}
         </>

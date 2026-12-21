@@ -26,7 +26,7 @@ def _load_local_env() -> None:
 
 _load_local_env()
 
-from app.api import bookings, chat, destinations, flights, hotels, itinerary, rag, trips
+from app.api import bookings, chat, destinations, flights, hotels, itinerary, rag, scene_3d, trips
 
 app = FastAPI(title="TripMate API", version="0.1.0")
 
@@ -86,6 +86,9 @@ app.include_router(destinations.router)
 app.include_router(flights.router)
 app.include_router(hotels.router)
 app.include_router(bookings.router)
+
+# 3D scene generation via ComfyUI + TripoSR (local GPU)
+app.include_router(scene_3d.router)
 
 # AWS Lambda handler
 handler = Mangum(app)
